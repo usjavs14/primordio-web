@@ -1,10 +1,17 @@
 /* =====================================================================
-   PRIMORDIO — Coreografía Interactiva Master 2027
+   PRIMORDIO — Coreografía Interactiva Master 2027 (v4.2.1 Showcase)
+   Sin frameworks · WCAG AA · Respeta prefers-reduced-motion
    ===================================================================== */
 
-const APP_URL = "https://primordio.us-javs14.workers.dev";
+const PRIMORDIO_CONFIG = {
+  appUrl: "https://primordio.us-javs14.workers.dev?utm_source=landing&utm_medium=cta",
+  contactEmail: "us.javs14@gmail.com",
+  // Si se asigna número público en formato internacional sin '+' (ej. "584120000000"),
+  // o en <body data-wa-phone="...">, los enlaces pastorales usan WhatsApp directo.
+  whatsappPhone: ""
+};
 
-/* ---------- Escenarios reales con Verse Sheet y raíces verificadas ---------- */
+/* ---------- Escenarios reales v4.2.1 con Verse Sheet y raíces Strong ---------- */
 const TOPICS = {
   finanzas: {
     confession: "“No logro conciliar el sueño pensando que no alcanzará el dinero este mes.”",
@@ -20,7 +27,7 @@ const TOPICS = {
       },
       reflexivo: {
         ref: "Filipenses 4:6-7",
-        body: "Escrito desde una celda y no desde la comodidad: cuando presentas tu necesidad con gratitud en vez de cargarla a oscuras, la paz de Dios monta guardia sobre tus pensamientos.",
+        body: "Compuesto desde una prisión romana y no desde la comodidad: cuando presentas tu necesidad con gratitud en vez de cargarla a oscuras, la paz de Dios monta guardia sobre tus pensamientos.",
         step: "Distingue esta noche lo que puedes gestionar mañana de lo que hoy corresponde soltar."
       },
       estudioso: {
@@ -59,7 +66,7 @@ const TOPICS = {
     rootCode: "G1515 · eirēnē",
     rootTitle: "eirēnē (griego) / shalom: volver a unir",
     rootMeaning: "Proviene del verbo eirō (unir o entrelazar lo que se había separado). La paz bíblica en el hogar no es callar para evitar roces, sino restaurar el vínculo con humildad.",
-    rootContext: "Contexto histórico: Las cartas a Éfeso y Colosas enseñaban a familias reales a desactivar el orgullo cotidiano antes de que se pusiera el sol.",
+    rootContext: "Contexto histórico: Las epístolas a Éfeso y Colosas enseñaban a familias reales a desactivar el orgullo cotidiano antes de que se pusiera el sol.",
     modes: {
       cercano: {
         ref: "Efesios 4:26-27",
@@ -116,19 +123,19 @@ const STAGES_21 = [
     range: [1, 7],
     title: "Raíz · Días 1 al 7",
     body: "Sales del piloto automático. Nombras la tensión real sin máscaras y anclas la mente durante una semana en un pasaje completo desde el Evangelio.",
-    example: "Ejemplo real de día 3: Cinco minutos de silencio al despertar antes de mirar cualquier mensaje."
+    example: "Ejemplo real del día 3: Cinco minutos de silencio al despertar antes de mirar cualquier mensaje."
   },
   {
     range: [8, 14],
     title: "Práctica · Días 8 al 14",
     body: "La verdad pasa de la mente a tus gestos diarios: cómo descansas, cómo respondes bajo presión en casa y qué decides soltar a tiempo.",
-    example: "Ejemplo real de día 11: Escuchar completo a tu cónyuge o a un hijo hoy sin mirar el teléfono."
+    example: "Ejemplo real del día 11: Escuchar completo a tu cónyuge o a un hijo hoy sin mirar el teléfono."
   },
   {
     range: [15, 21],
     title: "Consolidación · Días 15 al 21",
     body: "El paso deja de ser un esfuerzo aislado y se vuelve parte de tu ritmo. Al día 21 evalúas con calma cuánto ayudó (Mucho, Algo o Poco), sin culpa.",
-    example: "Ejemplo real de día 21: Cerrar la semana agradeciendo el camino recorrido y eligiendo qué hábito conservar."
+    example: "Ejemplo real del día 21: Cerrar la tercera semana agradeciendo el camino recorrido y eligiendo qué hábito conservar."
   }
 ];
 
@@ -157,14 +164,15 @@ const POSTCARDS = [
 
 document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
-  initAmbientLightCanvas();
+  initHeroMediaAndParticles();
   initHeroCounters();
   initPhoneExperience();
   initContrastSwitch();
   initChoreoMoments();
   initHabitArc21();
   initPostcardGallery();
-  initPricingSwitch();
+  initPricingAndPastoralLinks();
+  initAccessibleFaq();
   initScrollReveal();
 });
 
@@ -179,7 +187,7 @@ function initNavigation() {
 
   const onScroll = () => {
     const y = window.scrollY;
-    topbar.classList.toggle("is-scrolled", y > 24);
+    if (topbar) topbar.classList.toggle("is-scrolled", y > 24);
 
     const total = document.documentElement.scrollHeight - window.innerHeight;
     if (line && total > 0) {
@@ -198,64 +206,110 @@ function initNavigation() {
   onScroll();
 
   if (burger && sheet) {
+    const closeMenu = () => {
+      burger.setAttribute("aria-expanded", "false");
+      sheet.hidden = true;
+    };
+
     burger.addEventListener("click", () => {
       const open = burger.getAttribute("aria-expanded") === "true";
       burger.setAttribute("aria-expanded", String(!open));
       sheet.hidden = open;
     });
+
     sheet.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        burger.setAttribute("aria-expanded", "false");
-        sheet.hidden = true;
-      });
+      a.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && burger.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        burger.focus();
+      }
     });
   }
 }
 
-/* ---------- 2. Luz matinal y partículas doradas de santuario (60fps) ---------- */
-function initAmbientLightCanvas() {
+/* ---------- 2. Video opcional + partículas doradas (prefers-reduced-motion) ---------- */
+function initHeroMediaAndParticles() {
   const canvas = document.getElementById("lightDustCanvas");
   const photo = document.getElementById("heroPhoto");
-  if (!canvas) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const video = document.getElementById("heroVideo");
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  let reduced = motionQuery.matches;
+
+  const syncVideoMotion = () => {
+    if (!video) return;
+    if (reduced) {
+      video.pause();
+      video.removeAttribute("autoplay");
+      video.classList.remove("is-playing");
+      return;
+    }
+    const optionalSrc = (video.dataset.videoSrc || "").trim();
+    if (optionalSrc && !video.getAttribute("src")) {
+      video.src = optionalSrc;
+      video.addEventListener("canplay", () => {
+        if (!reduced) video.classList.add("is-playing");
+      }, { once: true });
+    }
+    if (video.getAttribute("src")) {
+      video.play().catch(() => {});
+    }
+  };
+
+  syncVideoMotion();
+
+  if (!canvas) return;
   const ctx = canvas.getContext("2d");
   let w = 0;
   let h = 0;
-  let active = true;
+  let inView = true;
+  let rafId = 0;
 
   const resize = () => {
-    w = canvas.width = canvas.offsetWidth;
-    h = canvas.height = canvas.offsetHeight;
+    w = canvas.width = canvas.offsetWidth || 1440;
+    h = canvas.height = canvas.offsetHeight || 900;
   };
   resize();
   window.addEventListener("resize", resize, { passive: true });
 
-  const motes = Array.from({ length: 26 }, () => ({
+  const motes = Array.from({ length: 24 }, () => ({
     x: Math.random(),
     y: Math.random(),
-    r: 0.9 + Math.random() * 1.9,
-    vx: 0.00008 + Math.random() * 0.00014,
-    vy: -0.00006 - Math.random() * 0.00012,
-    a: 0.14 + Math.random() * 0.34,
+    r: 0.9 + Math.random() * 1.8,
+    vx: 0.00008 + Math.random() * 0.00013,
+    vy: -0.00006 - Math.random() * 0.00011,
+    a: 0.14 + Math.random() * 0.32,
     phase: Math.random() * Math.PI * 2
   }));
 
-  const io = new IntersectionObserver((entries) => {
-    active = entries[0].isIntersecting;
-  });
-  io.observe(canvas);
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+      if (video && video.getAttribute("src")) {
+        if (inView && !reduced) video.play().catch(() => {});
+        else video.pause();
+      }
+    });
+    io.observe(canvas);
+  }
 
   let t = 0;
   const tick = () => {
-    if (active && w > 0 && h > 0) {
+    if (reduced) {
+      ctx.clearRect(0, 0, w, h);
+      rafId = 0;
+      return;
+    }
+    if (inView && w > 0 && h > 0) {
       t += 0.012;
       ctx.clearRect(0, 0, w, h);
 
-      // Haz diagonal suave de luz cálida
       const beam = ctx.createLinearGradient(w * 0.15, 0, w * 0.85, h * 0.9);
       beam.addColorStop(0, "rgba(197, 178, 110, 0.07)");
-      beam.addColorStop(0.5, "rgba(197, 178, 110, 0.025)");
+      beam.addColorStop(0.5, "rgba(197, 178, 110, 0.024)");
       beam.addColorStop(1, "rgba(19, 32, 24, 0)");
       ctx.fillStyle = beam;
       ctx.fillRect(0, 0, w, h);
@@ -272,27 +326,43 @@ function initAmbientLightCanvas() {
         ctx.fill();
       }
     }
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
   };
-  requestAnimationFrame(tick);
+
+  if (!reduced) {
+    rafId = requestAnimationFrame(tick);
+  }
+
+  motionQuery.addEventListener("change", (e) => {
+    reduced = e.matches;
+    syncVideoMotion();
+    if (reduced) {
+      if (rafId) cancelAnimationFrame(rafId);
+      ctx.clearRect(0, 0, w, h);
+      if (photo) photo.style.transform = "scale(1.05)";
+    } else if (!rafId) {
+      rafId = requestAnimationFrame(tick);
+    }
+  });
 
   if (photo) {
     window.addEventListener("scroll", () => {
+      if (reduced) return;
       const y = Math.min(window.scrollY, 680);
-      photo.style.transform = `scale(1.05) translate3d(0, ${y * 0.12}px, 0)`;
+      photo.style.transform = `scale(1.05) translate3d(0, ${y * 0.11}px, 0)`;
     }, { passive: true });
   }
 }
 
 /* ---------- 3. Contadores suaves en el Hero ---------- */
 function initHeroCounters() {
-  const els = document.querySelectorAll("[data-count]");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const els = document.querySelectorAll("[data-count]");
 
   els.forEach((el) => {
     const target = Number(el.dataset.count);
     const start = performance.now();
-    const dur = 1250;
+    const dur = 1150;
     const step = (now) => {
       const p = Math.min(1, (now - start) / dur);
       const eased = 1 - Math.pow(1 - p, 3);
@@ -304,7 +374,7 @@ function initHeroCounters() {
   });
 }
 
-/* ---------- 4. Teléfono Interactivo + Verse Sheet ---------- */
+/* ---------- 4. Teléfono Interactivo v4.2.1 + Verse Sheet ---------- */
 function initPhoneExperience() {
   let currentTopic = "finanzas";
   let currentMode = "cercano";
@@ -320,6 +390,11 @@ function initPhoneExperience() {
   const sheetContext = document.getElementById("sheetContext");
   const sheetClose = document.getElementById("sheetCloseBtn");
 
+  const setRootExpanded = (expanded) => {
+    const rootBtn = document.getElementById("openRootBtn");
+    if (rootBtn) rootBtn.setAttribute("aria-expanded", String(expanded));
+  };
+
   const openSheet = () => {
     const t = TOPICS[currentTopic];
     sheetCode.textContent = t.rootCode;
@@ -328,11 +403,17 @@ function initPhoneExperience() {
     sheetContext.textContent = t.rootContext;
     sheet.classList.add("is-open");
     sheet.setAttribute("aria-hidden", "false");
+    setRootExpanded(true);
+    if (sheetClose) sheetClose.focus();
   };
 
-  const closeSheet = () => {
+  const closeSheet = (returnFocus = false) => {
     sheet.classList.remove("is-open");
     sheet.setAttribute("aria-hidden", "true");
+    setRootExpanded(false);
+    if (returnFocus) {
+      document.getElementById("openRootBtn")?.focus();
+    }
   };
 
   const render = (animate = false) => {
@@ -344,7 +425,14 @@ function initPhoneExperience() {
       cardEl.innerHTML = `
         <div class="rc-top">
           <strong>${m.ref}</strong>
-          <button class="rc-root-btn" type="button" id="openRootBtn" title="Ver raíz original">
+          <button
+            class="rc-root-btn"
+            type="button"
+            id="openRootBtn"
+            aria-expanded="false"
+            aria-controls="pVerseSheet"
+            title="Abrir raíz original en el Verse Sheet"
+          >
             <span>${t.rootCode}</span>
             <span aria-hidden="true">↗</span>
           </button>
@@ -355,14 +443,13 @@ function initPhoneExperience() {
           ${m.step}
         </div>
       `;
-      const rootBtn = document.getElementById("openRootBtn");
-      if (rootBtn) rootBtn.addEventListener("click", openSheet);
+      document.getElementById("openRootBtn")?.addEventListener("click", openSheet);
       cardEl.classList.remove("is-fading");
     };
 
     if (animate) {
       cardEl.classList.add("is-fading");
-      setTimeout(apply, 150);
+      setTimeout(apply, 145);
     } else {
       apply();
     }
@@ -377,7 +464,7 @@ function initPhoneExperience() {
       btn.classList.add("is-active");
       btn.setAttribute("aria-selected", "true");
       currentTopic = btn.dataset.topic;
-      closeSheet();
+      closeSheet(false);
       render(true);
     });
   });
@@ -389,19 +476,27 @@ function initPhoneExperience() {
       currentMode = btn.dataset.mode;
       const idx = Number(btn.dataset.idx);
       if (sliderPill) sliderPill.style.transform = `translateX(${idx * 100}%)`;
-      closeSheet();
+      closeSheet(false);
       render(true);
     });
   });
 
-  if (sheetClose) sheetClose.addEventListener("click", closeSheet);
+  if (sheetClose) {
+    sheetClose.addEventListener("click", () => closeSheet(true));
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sheet?.classList.contains("is-open")) {
+      closeSheet(true);
+    }
+  });
 
   if (chassis && window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     chassis.addEventListener("mousemove", (e) => {
       const r = chassis.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5;
       const py = (e.clientY - r.top) / r.height - 0.5;
-      chassis.style.transform = `perspective(950px) rotateY(${px * 4.2}deg) rotateX(${py * -4.2}deg)`;
+      chassis.style.transform = `perspective(950px) rotateY(${px * 4}deg) rotateX(${py * -4}deg)`;
     });
     chassis.addEventListener("mouseleave", () => {
       chassis.style.transform = "";
@@ -432,6 +527,7 @@ function initContrastSwitch() {
 function initChoreoMoments() {
   const win = document.getElementById("choreoWindow");
   const steps = document.querySelectorAll(".c-step");
+  if (!win) return;
 
   const render = (idx, animate = false) => {
     const m = MOMENTS[idx];
@@ -449,7 +545,7 @@ function initChoreoMoments() {
     };
     if (animate) {
       win.classList.add("is-swapping");
-      setTimeout(apply, 160);
+      setTimeout(apply, 150);
     } else {
       apply();
     }
@@ -470,18 +566,30 @@ function initChoreoMoments() {
   render(0, false);
 }
 
-/* ---------- 7. Arco de 21 Días ---------- */
+/* ---------- 7. Viaje de 21 Días (3 Fases + IntersectionObserver) ---------- */
 function initHabitArc21() {
   const arc = document.getElementById("daysArc");
   const box = document.getElementById("stageBox");
   const pills = document.querySelectorAll(".s-pill");
+  const minis = document.querySelectorAll(".phase-mini");
   if (!arc || !box) return;
 
   arc.innerHTML = Array.from({ length: 21 }, (_, i) => `<span class="day-node" data-day="${i + 1}"></span>`).join("");
   const nodes = arc.querySelectorAll(".day-node");
 
-  const render = (idx, animate = false) => {
+  const selectStage = (idx, animate = false) => {
     const st = STAGES_21[idx];
+
+    pills.forEach((p, i) => {
+      const active = i === idx;
+      p.classList.toggle("is-active", active);
+      p.setAttribute("aria-selected", String(active));
+    });
+
+    minis.forEach((m, i) => {
+      m.classList.toggle("is-current", i === idx);
+    });
+
     nodes.forEach((n) => {
       const d = Number(n.dataset.day);
       n.classList.toggle("is-lit", d <= st.range[1]);
@@ -506,21 +614,36 @@ function initHabitArc21() {
   };
 
   pills.forEach((p) => {
-    p.addEventListener("click", () => {
-      pills.forEach((x) => {
-        x.classList.remove("is-active");
-        x.setAttribute("aria-selected", "false");
-      });
-      p.classList.add("is-active");
-      p.setAttribute("aria-selected", "true");
-      render(Number(p.dataset.stage), true);
-    });
+    p.addEventListener("click", () => selectStage(Number(p.dataset.stage), true));
   });
 
-  render(0, false);
+  minis.forEach((m) => {
+    m.style.cursor = "pointer";
+    m.addEventListener("click", () => selectStage(Number(m.dataset.phaseCard), true));
+  });
+
+  selectStage(0, false);
+
+  // Al entrar #camino en pantalla, anima suavemente los primeros 7 nodos
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        nodes.forEach((n, i) => {
+          if (i < 7) {
+            n.style.transitionDelay = `${i * 35}ms`;
+          }
+        });
+        setTimeout(() => {
+          nodes.forEach((n) => { n.style.transitionDelay = "0ms"; });
+        }, 450);
+        io.disconnect();
+      }
+    }, { threshold: 0.25 });
+    io.observe(arc);
+  }
 }
 
-/* ---------- 8. Galería Visual de Postales con Logo Oficial ---------- */
+/* ---------- 8. Galería Visual de Postales con Emblema WebP Optimizado ---------- */
 function initPostcardGallery() {
   const canvas = document.getElementById("postcardCanvas");
   if (!canvas) return;
@@ -531,9 +654,7 @@ function initPostcardGallery() {
   let finish = "emerald";
 
   const emblemImg = new Image();
-  emblemImg.src = "assets/logo-emblem.png";
-  const fullIconImg = new Image();
-  fullIconImg.src = "assets/logo-1024.jpg";
+  emblemImg.src = "assets/emblem-384.webp";
 
   const drawWrapped = (text, x, y, maxW, lineH) => {
     const words = text.split(" ");
@@ -570,12 +691,10 @@ function initPostcardGallery() {
     }
     ctx.fillRect(0, 0, w, h);
 
-    // Doble marco editorial fino en Oro Antiguo
-    ctx.strokeStyle = isDark ? "rgba(197, 178, 110, 0.44)" : "rgba(197, 178, 110, 0.75)";
+    ctx.strokeStyle = isDark ? "rgba(197, 178, 110, 0.44)" : "rgba(107, 88, 37, 0.45)";
     ctx.lineWidth = 2;
     ctx.strokeRect(52, 52, w - 104, h - 104);
 
-    // Emblema original (Cruz de nogal + corona de espinas formando la P)
     if (emblemImg.complete && emblemImg.naturalWidth > 0) {
       const sz = 188;
       ctx.save();
@@ -588,34 +707,28 @@ function initPostcardGallery() {
 
     ctx.textAlign = "center";
 
-    // Kicker legible incluso en miniatura móvil
-    ctx.fillStyle = isDark ? "#C5B26E" : "#2A4B42";
+    ctx.fillStyle = isDark ? "#D8C686" : "#6B5825";
     ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
     if ("letterSpacing" in ctx) ctx.letterSpacing = "5px";
     ctx.fillText(card.kicker, w / 2, 366);
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
-    // Frase central en Newsreader de alto impacto
     ctx.fillStyle = isDark ? "#FAF8F4" : "#132018";
     ctx.font = '500 80px "Newsreader", Georgia, serif';
     drawWrapped(`“${card.quote}”`, w / 2, h / 2 + 30, w - 190, 102);
 
-    // Filete oro
-    ctx.fillStyle = "#C5B26E";
+    ctx.fillStyle = isDark ? "#C5B26E" : "#6B5825";
     ctx.fillRect(w / 2 - 48, h - 300, 96, 2.5);
 
-    // Subtítulo cálido envuelto con nitidez
-    ctx.fillStyle = isDark ? "rgba(250, 248, 244, 0.84)" : "#4B5950";
+    ctx.fillStyle = isDark ? "rgba(250, 248, 244, 0.86)" : "#3D4A42";
     ctx.font = '400 33px "Plus Jakarta Sans", sans-serif';
     drawWrapped(card.sub, w / 2, h - 224, w - 200, 44);
 
-    // Marca limpia
     ctx.fillStyle = isDark ? "#D8C686" : "#132018";
     ctx.font = '600 44px "Newsreader", Georgia, serif';
     ctx.fillText("Primordio", w / 2, h - 124);
   };
 
-  // Soporte táctil swipe izquierda/derecha en móvil
   let touchStartX = 0;
   canvas.addEventListener("touchstart", (e) => {
     touchStartX = e.changedTouches[0].screenX;
@@ -640,8 +753,7 @@ function initPostcardGallery() {
   };
 
   emblemImg.addEventListener("load", draw);
-  fullIconImg.addEventListener("load", draw);
-  document.fonts.ready.then(draw);
+  document.fonts?.ready.then(draw);
   draw();
 
   document.querySelectorAll(".p-dot").forEach((dot) => {
@@ -678,7 +790,7 @@ function initPostcardGallery() {
     a.download = `primordio-postal-${index + 1}.png`;
     a.href = canvas.toDataURL("image/png");
     a.click();
-    toast.textContent = "Postal guardada en alta calidad.";
+    toast.textContent = "Postal guardada en tu dispositivo.";
   };
 
   document.getElementById("downloadCardBtn")?.addEventListener("click", downloadPng);
@@ -694,40 +806,91 @@ function initPostcardGallery() {
           title: "Primordio",
           text: `“${card.quote}” · Primordio`
         });
-        toast.textContent = "Postal lista para enviar.";
+        toast.textContent = "Postal compartida.";
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share({
+          title: "Primordio",
+          text: `“${card.quote}” · Un refugio para lo que no puedes cargar solo.`,
+          url: PRIMORDIO_CONFIG.appUrl
+        });
+        toast.textContent = "Enlace compartido.";
         return;
       }
     } catch {
-      /* Si el usuario cancela o el navegador no soporta archivos, cae a WhatsApp */
+      /* Si el usuario cancela el diálogo nativo, guardamos la imagen directamente */
     }
-    const text = `“${card.quote}”\n\nPrimordio: un refugio para lo que no puedes cargar solo.\n${APP_URL}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    toast.textContent = "Abriendo WhatsApp para compartir.";
+    downloadPng();
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(`“${card.quote}” · ${PRIMORDIO_CONFIG.appUrl}`).catch(() => {});
+      toast.textContent = "Postal descargada y enlace oficial copiado.";
+    }
   });
 }
 
-/* ---------- 9. Planes Anual / Mensual ---------- */
-function initPricingSwitch() {
+/* ---------- 9. Proyección Etapa 2 y Contacto Pastoral Configurable ---------- */
+function initPricingAndPastoralLinks() {
   const amount = document.getElementById("proAmount");
   const note = document.getElementById("proNote");
+
   document.querySelectorAll(".cycle-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".cycle-btn").forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
       if (btn.dataset.cycle === "annual") {
-        amount.innerHTML = "$39.99<small> / año</small>";
-        note.textContent = "Menos de $3.35 al mes para profundizar sin límites cada día.";
+        amount.innerHTML = "$39.99<small> / año en Etapa 2</small>";
+        note.textContent = "Referencia futura (menos de $3.35/mes). Hoy no se cobra ninguna suscripción en la app.";
       } else {
-        amount.innerHTML = "$4.99<small> / mes</small>";
-        note.textContent = "Flexibilidad mes a mes, cancelable en cualquier momento.";
+        amount.innerHTML = "$4.99<small> / mes en Etapa 2</small>";
+        note.textContent = "Referencia mensual futura sin permanencia. Hoy el acceso en Beta es gratuito.";
       }
+    });
+  });
+
+  // Configura WhatsApp pastoral solo si existe un número válido; de lo contrario conserva mailto funcional
+  const rawPhone = (document.body.dataset.waPhone || PRIMORDIO_CONFIG.whatsappPhone || "").replace(/\D/g, "");
+  if (rawPhone.length >= 10) {
+    document.querySelectorAll(".js-pastoral-contact").forEach((link) => {
+      const msg = link.dataset.waText || "Hola, me gustaría conocer Primordio para nuestra iglesia.";
+      link.href = `https://wa.me/${rawPhone}?text=${encodeURIComponent(msg)}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+    });
+  }
+}
+
+/* ---------- 10. Acordeón FAQ con aria-expanded ---------- */
+function initAccessibleFaq() {
+  const triggers = document.querySelectorAll(".faq-trigger");
+  triggers.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      const panelId = btn.getAttribute("aria-controls");
+      const panel = panelId ? document.getElementById(panelId) : null;
+      const item = btn.closest(".faq-item");
+      const icon = btn.querySelector(".faq-icon");
+
+      btn.setAttribute("aria-expanded", String(!expanded));
+      if (panel) panel.hidden = expanded;
+      if (item) item.classList.toggle("is-open", !expanded);
+      if (icon) icon.textContent = expanded ? "+" : "−";
     });
   });
 }
 
-/* ---------- 10. Scroll Reveal ---------- */
+/* ---------- 11. Scroll Reveal ---------- */
 function initScrollReveal() {
   const items = document.querySelectorAll(".reveal");
+  if (window.location.hash) {
+    try {
+      const target = document.querySelector(window.location.hash);
+      target?.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+      if (target?.classList.contains("reveal")) target.classList.add("is-visible");
+    } catch {
+      /* Hash inválido ignorado */
+    }
+  }
   if (!("IntersectionObserver" in window)) {
     items.forEach((el) => el.classList.add("is-visible"));
     return;
@@ -741,7 +904,9 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.13 }
+    { threshold: 0.12 }
   );
-  items.forEach((el) => io.observe(el));
+  items.forEach((el) => {
+    if (!el.classList.contains("is-visible")) io.observe(el);
+  });
 }
