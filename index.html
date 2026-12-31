@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primordio: Un refugio para lo que no puedes cargar solo</title>
+  <meta name="description" content="Acompañamiento bíblico en su contexto original (10.358 perícopas VBL y 19.570 códigos Strong reales) y un paso concreto de 24 horas. Sin ruido, sin anuncios y con privacidad local.">
+  <meta name="keywords" content="Primordio, app cristiana en español, Biblia en contexto, códigos Strong español, acompañamiento bíblico, ansiedad y fe cristiana, devocional 21 días, app bíblica sin anuncios, privacidad local, licencia congregacional iglesias">
+  <meta name="author" content="Jonathan Vázquez · Primordio">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#132018">
+  <link rel="canonical" href="https://usjavs14.github.io/primordio-web/">
+  <link rel="alternate" hreflang="es" href="https://usjavs14.github.io/primordio-web/">
+  <link rel="icon" type="image/png" href="assets/logo-512.png">
+  <link rel="apple-touch-icon" href="assets/logo-512.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="llms.txt">
+
+  <!-- Open Graph / Social / WhatsApp Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:site_name" content="Primordio">
+  <meta property="og:title" content="Primordio: Un refugio para lo que no puedes cargar solo">
+  <meta property="og:description" content="Donde la crisis se convierte en un nuevo hábito según la Escritura. Verdad bíblica en contexto original y un paso posible de 24 horas. Cero anuncios, privacidad local.">
+  <meta property="og:url" content="https://usjavs14.github.io/primordio-web/">
+  <meta property="og:image" content="https://usjavs14.github.io/primordio-web/assets/og-primordio.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Identidad oficial de Primordio sobre fondo Esmeralda Profundo con detalles en Oro Antiguo">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Primordio: Un refugio para lo que no puedes cargar solo">
+  <meta name="twitter:description" content="Escritura en su contexto original (VBL + códigos Strong reales) y un paso concreto de 24 horas. Sin ruido, sin anuncios, privacidad local.">
+  <meta name="twitter:image" content="https://usjavs14.github.io/primordio-web/assets/og-primordio.png">
+
+  <!-- Fonts: Editorial Serif + Crisp Humanist Sans + Mono for Strong codes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Senior SEO + GEO Structured Data (@graph) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://usjavs14.github.io/primordio-web/#organization",
+        "name": "Primordio",
+        "url": "https://usjavs14.github.io/primordio-web/",
+        "logo": "https://usjavs14.github.io/primordio-web/assets/logo-512.png",
+        "founder": {
+          "@type": "Person",
+          "name": "Jonathan Vázquez"
+        },
+        "slogan": "Un refugio para lo que no puedes cargar solo.",
+        "description": "Refugio digital sobrio de acompañamiento bíblico en español basado en un corpus cerrado de 10.358 perícopas VBL y 19.570 códigos Strong reales, con privacidad Local-First y cero anuncios."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://usjavs14.github.io/primordio-web/#website",
+        "url": "https://usjavs14.github.io/primordio-web/",
+        "name": "Primordio",
+        "inLanguage": "es",
+        "publisher": {
+          "@id": "https://usjavs14.github.io/primordio-web/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://usjavs14.github.io/primordio-web/#app",
+        "name": "Primordio",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web, Android, iOS (PWA)",
+        "inLanguage": "es",
+        "url": "https://primordio.us-javs14.workers.dev",
+        "image": "https://usjavs14.github.io/primordio-web/assets/og-primordio.png",
+        "description": "Aplicación web progresiva (PWA) de acompañamiento bíblico diario que traduce luchas cotidianas en una perícopa completa en contexto, raíces griegas y hebreas Strong reales y un paso concreto de 24 horas.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Acceso gratuito en beta abierta con privacidad local y cero anuncios."
+        },
+        "featureList": [
+          "10.358 perícopas bíblicas VBL vectorizadas",
+          "19.570 códigos Strong reales (hebreo y griego)",
+          "Corpus cerrado sin búsqueda web libre",
+          "Selector Cómo te acompaño: cercano, reflexivo y estudioso",
+          "Plan guiado de 21 días en 3 fases: Raíz, Práctica y Consolidación",
+          "Privacidad Local-First con PIN de 4 dígitos SHA-256 y WebAuthn opcional",
+          "Exportación de respaldo cifrado .primordio",
+          "Protocolo Axioma Cero ante situaciones de abuso o crisis aguda"
+        ],
+        "publisher": {
+          "@id": "https://usjavs14.github.io/primordio-web/#organization"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://usjavs14.github.io/primordio-web/#licencia-congregacional",
+        "name": "Licencia Congregacional Primordio",
+        "description": "Licencia mensual para iglesias con 50 cupos Pro completos (menos de 1 USD por persona al mes). Sostiene el acceso gratuito de nuevos creyentes y personas sin recursos.",
+        "brand": {
+          "@id": "https://usjavs14.github.io/primordio-web/#organization"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "49.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "priceValidUntil": "2027-12-31",
+          "url": "https://usjavs14.github.io/primordio-web/#iglesias"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "name": "Cómo recorrer un plan de 21 días en Primordio",
+        "inLanguage": "es",
+        "totalTime": "P21D",
+        "description": "Tres fases diseñadas para convertir una tensión cotidiana en un hábito bíblico sostenible sin culpa ni prisa.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Raíz (Días 1 a 7)",
+            "text": "Nombrar la tensión real con honestidad y anclarla en una perícopa completa desde el Evangelio y la gracia."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Práctica (Días 8 a 14)",
+            "text": "Llevar esa verdad a micro-pasos observables en la vida real: descanso, conversación honesta y pausas sin pantalla."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Consolidación (Días 15 a 21)",
+            "text": "Sostener el hábito con calma, evaluar cuánto ayudó (Mucho, Algo o Poco) y cerrar el ciclo con serenidad."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://usjavs14.github.io/primordio-web/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Primordio es realmente gratis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Primordio se abre sin costo desde el navegador en Android o iPhone, sin anuncios y sin venta de datos. Las licencias congregacionales para iglesias ayudan a sostener el acceso gratuito de quienes no pueden pagar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿En qué se diferencia Primordio de otras apps bíblicas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En lugar de abrir una pared de texto o lanzar versículos aislados, Primordio parte de tu lucha real hoy, la responde con una perícopa completa en su contexto histórico-gramatical, incluye raíces hebreas y griegas Strong verificadas y la traduce en un paso concreto para las próximas 24 horas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿La respuesta la inventa una IA buscando en internet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Primordio opera sobre un corpus cerrado con búsqueda web desactivada (web_grounding: false). Toda cita y raíz léxica proviene de 10.358 perícopas VBL vectorizadas y 19.570 códigos Strong reales almacenados en servidor privado."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué ocurre con mi privacidad y lo que confieso en la app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Primordio utiliza arquitectura Local-First. Tu historial personal permanece en tu propio dispositivo, protegido con PIN de 4 dígitos (SHA-256) y WebAuthn opcional, con respaldo cifrado .primordio y cero rastreo publicitario."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Primordio sustituye a un psicólogo o a mi pastor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Primordio no realiza diagnósticos clínicos ni reemplaza la atención médica, psicoterapéutica o pastoral presencial. Mediante el protocolo Axioma Cero, ante abuso, violencia o crisis aguda detiene los retos de 21 días y orienta hacia ayuda humana real."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona la Licencia Congregacional para iglesias?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Por 49 USD al mes una iglesia obtiene 50 cupos Pro completos (menos de 1 USD por persona al mes) con pago mediante Zelle, Pago Móvil a tasa oficial BCV o Binance Pay sin comisión."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Primordio Inicio">
+        <img src="assets/logo-512.png" alt="Logo oficial de Primordio" class="brand-mark" width="34" height="34">
+        <span class="brand-name">PRIMORDIO</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#experiencia">Cómo funciona</a>
+        <a href="#camino">21 días</a>
+        <a href="#compartir">Compartir</a>
+        <a href="#privacidad">Rigor y privacidad</a>
+        <a href="#iglesias">Iglesias</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="https://primordio.us-javs14.workers.dev" target="_blank" rel="noopener">Abrir la app</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#experiencia">Cómo funciona</a>
+      <a href="#camino">Plan de 21 días</a>
+      <a href="#compartir">Generador para compartir</a>
+      <a href="#privacidad">Rigor y privacidad</a>
+      <a href="#iglesias">Licencia para iglesias</a>
+      <a href="#preguntas">Preguntas honestas</a>
+      <a class="btn btn-primary" href="https://primordio.us-javs14.workers.dev" target="_blank" rel="noopener">Abrir Primordio gratis</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO: Architectural Editorial Sanctuary + Live Interactive Preview -->
+    <section class="hero" id="inicio">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/hero-sanctuary.jpg" alt="" class="hero-bg-img" fetchpriority="high">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">MVP v1.0 en vivo · Grupo Fundador</p>
+          <h1>Un refugio para lo que no puedes cargar solo.</h1>
+          <p class="hero-lead">
+            Donde la crisis se convierte en un nuevo hábito según la Escritura. Sin sermones que aplasten, sin anuncios y sin respuestas sacadas de contexto. Solo la Palabra en su marco original y un paso posible para las próximas 24 horas.
+          </p>
+
+          <div class="hero-cta-group">
+            <a class="btn btn-gold btn-lg" href="https://primordio.us-javs14.workers.dev" target="_blank" rel="noopener" id="heroPrimaryCta">
+              Abrir Primordio gratis
+              <span aria-hidden="true" class="btn-arrow">→</span>
+            </a>
+            <a class="btn btn-outline-light btn-lg" href="#experiencia">
+              Probar un ejemplo aquí
+            </a>
+          </div>
+
+          <dl class="hero-proof" aria-label="Datos verificados de producción">
+            <div>
+              <dt>10.358</dt>
+              <dd>perícopas VBL</dd>
+            </div>
+            <div>
+              <dt>19.570</dt>
+              <dd>códigos Strong reales</dd>
+            </div>
+            <div>
+              <dt>0%</dt>
+              <dd>anuncios ni rastreo</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Tactile Interactive App Preview -->
+        <div class="hero-device-wrap" aria-label="Vista previa interactiva de Primordio">
+          <div class="phone-frame">
+            <div class="phone-speaker" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <span class="phone-brand">
+                  <img src="assets/logo-512.png" alt="" width="18" height="18">
+                  Primordio
+                </span>
+                <span class="phone-status">Local-First</span>
+              </div>
+
+              <div class="phone-selector-label">Elige una tensión real:</div>
+              <div class="scenario-tabs" role="tablist" aria-label="Escenarios de ejemplo">
+                <button class="scenario-tab is-active" role="tab" aria-selected="true" data-scenario="finanzas" type="button">Deudas</button>
+                <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="agotamiento" type="button">Agotamiento</button>
+                <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="familia" type="button">Tensión en casa</button>
+              </div>
+
+              <div class="phone-prompt" id="phonePrompt">
+                "Siento presión porque no me alcanza el dinero este mes y temo fallar a los míos."
+              </div>
+
+              <div class="mode-switch" role="group" aria-label="Cómo te acompaño">
+                <button class="mode-btn is-active" data-mode="cercano" type="button">Cercano</button>
+                <button class="mode-btn" data-mode="reflexivo" type="button">Reflexivo</button>
+                <button class="mode-btn" data-mode="estudioso" type="button">Estudioso Strong</button>
+              </div>
+
+              <div class="phone-response" id="phoneResponse" aria-live="polite">
+                <!-- Populated dynamically by app.js -->
+              </div>
+
+              <a class="phone-cta" href="https://primordio.us-javs14.workers.dev" target="_blank" rel="noopener">
+                Traer mi situación real →
+              </a>
+            </div>
+          </div>
+          <p class="device-caption">Demostración interactiva. En la app tu conversación permanece privada en tu teléfono.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTRAST: Same Phone, Better Sanctuary -->
+    <section class="section section-ivory" id="contraste">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow eyebrow-dark">Del ruido al silencio</p>
+          <h2>El mismo teléfono. Un refugio distinto.</h2>
+          <p class="section-sub">
+            Las crisis no esperan al domingo. Ocurren un miércoles a las once de la noche, justo cuando más fácil es perder una hora en pantallas que dejan más ansiedad.
+          </p>
+        </div>
+
+        <div class="contrast-grid reveal">
+          <article class="contrast-col contrast-noise">
+            <p class="contrast-label">Tu pantalla hoy</p>
+            <h3>Consumo rápido que se evapora</h3>
+            <ul class="clean-list">
+              <li>Videos y opiniones que no recordarás mañana.</li>
+              <li>Versículos sueltos usados para dar culpa o exigir más fuerza.</li>
+              <li>Una hora menos de descanso antes de darte cuenta.</li>
+              <li>La misma carga intacta al despertar.</li>
+            </ul>
+          </article>
+
+          <article class="contrast-col contrast-calm">
+            <p class="contrast-label contrast-label-gold">Con Primordio</p>
+            <h3>Claridad bíblica que aterriza en hoy</h3>
+            <ul class="clean-list">
+              <li>Una perícopa completa leída en su contexto histórico y literario.</li>
+              <li>Gracia de Cristo por encima de la condena o la prisa.</li>
+              <li>Raíces griegas y hebreas Strong verificables cuando quieres ir más hondo.</li>
+              <li>Un solo paso concreto y posible para las próximas 24 horas.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 4-BLOCK RESPONSE EXPLORER (Verse Sheet inspired) -->
+    <section class="section section-emerald" id="experiencia">
+      <div class="container">
+        <div class="section-head section-head-light reveal">
+          <p class="eyebrow">Así responde Primordio</p>
+          <h2>Cuatro bloques claros. Cero relleno.</h2>
+          <p class="section-sub">
+            No te entrega frases motivacionales ni sermones interminables. Cada conversación sigue una estructura editorial diseñada para bajar el ruido mental y guiarte a la acción.
+          </p>
+        </div>
+
+        <div class="explorer-layout reveal">
+          <div class="explorer-steps" role="tablist" aria-label="Pasos de la respuesta">
+            <button class="explorer-step is-active" role="tab" aria-selected="true" data-step="0" type="button">
+              <span class="step-num">01</span>
+              <span class="step-meta">
+                <strong>Validación honesta</strong>
+                <span>Nombrar el peso sin juicio</span>
+              </span>
+            </button>
+            <button class="explorer-step" role="tab" aria-selected="false" data-step="1" type="button">
+              <span class="step-num">02</span>
+              <span class="step-meta">
+                <strong>Perícopa en contexto</strong>
+                <span>Verse Sheet histórico-gramatical</span>
+              </span>
+            </button>
+            <button class="explorer-step" role="tab" aria-selected="false" data-step="2" type="button">
+              <span class="step-num">03</span>
+              <span class="step-meta">
+                <strong>Raíz original Strong</strong>
+                <span>Hebreo y griego verificables</span>
+              </span>
+            </button>
+            <button class="explorer-step" role="tab" aria-selected="false" data-step="3" type="button">
+              <span class="step-num">04</span>
+              <span class="step-meta">
+                <strong>Paso de 24 horas</strong>
+                <span>Obediencia posible y observable</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="explorer-panel" id="explorerPanel" aria-live="polite">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 21-DAY JOURNEY -->
+    <section class="section section-ivory" id="camino">
+      <div class="container">
+        <div class="journey-split">
+          <div class="journey-media reveal">
+            <img src="assets/quiet-morning.jpg" alt="Luz natural cálida sobre pared verde bosque y rama de olivo en cerámica marfil" loading="lazy" width="1200" height="900">
+            <p class="media-note">Sin estridencia. Sin prisa. Un paso a la vez.</p>
+          </div>
+
+          <div class="journey-content reveal">
+            <p class="eyebrow eyebrow-dark">Plan guiado de 21 días</p>
+            <h2>Los cambios reales rara vez llegan en un golpe dramático.</h2>
+            <p class="section-sub">
+              Llegan en pasos pequeños y posibles que caben en tu día de hoy. Cada recorrido avanza en tres fases claras, y al cerrar evalúas con honestidad cuánto te ayudó: Mucho, Algo o Poco.
+            </p>
+
+            <div class="phase-tabs" role="tablist" aria-label="Fases del plan de 21 días">
+              <button class="phase-tab is-active" role="tab" aria-selected="true" data-phase="raiz" type="button">Raíz</button>
+              <button class="phase-tab" role="tab" aria-selected="false" data-phase="practica" type="button">Práctica</button>
+              <button class="phase-tab" role="tab" aria-selected="false" data-phase="consolidacion" type="button">Consolidación</button>
+            </div>
+
+            <div class="phase-detail" id="phaseDetail" aria-live="polite">
+              <!-- Populated by app.js -->
+            </div>
+
+            <p class="safety-note">
+              <strong>Axioma Cero (Cuidado real):</strong> Primordio nunca convierte situaciones de abuso, violencia o crisis aguda en retos de 21 días. En esos casos detiene la dinámica habitual, contiene con serenidad y orienta hacia ayuda humana real.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORGANIC VIRALITY ENGINE: Shareable 4:5 PNG Generator -->
+    <section class="section section-forest" id="compartir">
+      <div class="container">
+        <div class="share-grid">
+          <div class="share-controls reveal">
+            <p class="eyebrow">Compártelo con alguien que lo necesite</p>
+            <h2>Bajar la velocidad también es obedecer.</h2>
+            <p class="section-sub">
+              Genera una imagen editorial en formato 4:5 (1080 × 1350 px) lista para tus Estados de WhatsApp o Instagram. Sin marcas intrusivas, con el sello sobrio de Primordio.
+            </p>
+
+            <div class="quote-picker" role="group" aria-label="Selecciona una frase">
+              <button class="quote-option is-active" data-quote="0" type="button">
+                "No te falta fe por llegar agotado a la noche."
+              </button>
+              <button class="quote-option" data-quote="1" type="button">
+                "Bajar la velocidad también es obedecer."
+              </button>
+              <button class="quote-option" data-quote="2" type="button">
+                "No necesitas cambiar tu vida hoy. Solo dar un paso honesto en las próximas 24 horas."
+              </button>
+              <button class="quote-option" data-quote="3" type="button">
+                "Un refugio para lo que no puedes cargar solo."
+              </button>
+            </div>
+
+            <div class="theme-switch" role="group" aria-label="Estilo visual">
+              <button class="theme-btn is-active" data-canvas-theme="dark" type="button">Esmeralda Profundo</button>
+              <button class="theme-btn" data-canvas-theme="light" type="button">Crema Marfil</button>
+            </div>
+
+            <div class="share-cta-row">
+              <button class="btn btn-gold" id="downloadPngBtn" type="button">
+                Descargar PNG 4:5
+              </button>
+              <button class="btn btn-outline-light" id="shareWhatsappBtn" type="button">
+                Compartir por WhatsApp
+              </button>
+            </div>
+            <p class="share-feedback" id="shareFeedback" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="share-preview reveal">
+            <canvas id="shareCanvas" width="1080" height="1350" aria-label="Vista previa de imagen compartible 4:5 de Primordio"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGOR & PRIVACY MANIFESTO -->
+    <section class="section section-ivory" id="privacidad">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow eyebrow-dark">Blindaje doctrinal y técnico</p>
+          <h2>Hecho para confiarle lo que de verdad pesa.</h2>
+          <p class="section-sub">
+            Primordio no es una red social ruidosa, no vende autoayuda secular y no monetiza el dolor espiritual. Estas cuatro garantías viven en la arquitectura misma del sistema.
+          </p>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <article class="pillar-item">
+            <span class="pillar-code">CORPUS CERRADO</span>
+            <h3>10.358 perícopas VBL</h3>
+            <p>Búsqueda web desactivada (<code>web_grounding: false</code>). Cada pasaje se extrae de un corpus bíblico verificado con licencia abierta, nunca inventado.</p>
+          </article>
+          <article class="pillar-item">
+            <span class="pillar-code">RAÍCES ORIGINALES</span>
+            <h3>19.570 códigos Strong</h3>
+            <p>En modo estudioso obtienes códigos hebreos y griegos reales para profundizar en el significado exacto de cada término sin especulaciones.</p>
+          </article>
+          <article class="pillar-item">
+            <span class="pillar-code">LOCAL-FIRST</span>
+            <h3>Tus datos se quedan contigo</h3>
+            <p>Tu recorrido vive cifrado en tu dispositivo con PIN de 4 dígitos (SHA-256), WebAuthn opcional y archivo de respaldo <code>.primordio</code>.</p>
+          </article>
+          <article class="pillar-item">
+            <span class="pillar-code">CERO ANUNCIOS</span>
+            <h3>Atención libre de rastreo</h3>
+            <p>Sin perfiles públicos, sin contadores de vanidad y con <code>share_consent: false</code> por defecto. Ninguna red publicitaria observa tu proceso.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2B CONGREGATIONAL LICENSE -->
+    <section class="section section-emerald" id="iglesias">
+      <div class="container">
+        <div class="b2b-grid">
+          <div class="b2b-copy reveal">
+            <p class="eyebrow">Para pastores y equipos ministeriales</p>
+            <h2>Acompaña a tu iglesia entre domingo y domingo.</h2>
+            <p class="section-sub">
+              El sermón del domingo es claro, pero las crisis reales ocurren entre semana. La Licencia Congregacional ofrece a tus líderes y miembros un refugio fiel a la Escritura que siempre remite a la consejería pastoral local.
+            </p>
+
+            <ul class="b2b-points">
+              <li>50 cupos Pro completos para líderes, consejeros y grupos pequeños.</li>
+              <li>Funciona al instante desde el navegador en Android y iPhone, sin descargas pesadas.</li>
+              <li>Corpus cerrado y privacidad total: cada miembro conserva su propio respaldo cifrado.</li>
+              <li>Impacto misionero: cada licencia sostiene el acceso gratuito de nuevos creyentes y personas sin recursos.</li>
+            </ul>
+          </div>
+
+          <aside class="b2b-offer reveal" aria-label="Plan Licencia Congregacional">
+            <p class="offer-kicker">Licencia Congregacional</p>
+            <div class="offer-price">
+              <span class="currency">$</span>
+              <span class="amount">49</span>
+              <span class="period">USD / mes</span>
+            </div>
+            <p class="offer-sub">Menos de $1.00 USD por miembro al mes (50 cupos Pro). Sin contratos de permanencia.</p>
+
+            <div class="payment-methods">
+              <span>Zelle</span>
+              <span>Pago Móvil (BCV)</span>
+              <span>Binance Pay (0% comisión)</span>
+            </div>
+
+            <a class="btn btn-gold btn-full" href="https://wa.me/?text=Hola%2C%20quisiera%20conocer%20la%20Licencia%20Congregacional%20de%20Primordio%20(%2449%2Fmes%20para%2050%20cupos)%20y%20ver%20una%20demostraci%C3%B3n%20en%20vivo%20de%205%20minutos." target="_blank" rel="noopener">
+              Solicitar demostración de 5 minutos
+            </a>
+            <p class="offer-footnote">Activación directa o 3 accesos de prueba sin costo por 7 días para tu equipo pastoral.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONEST Q&A (Scroll the Bible inspired) -->
+    <section class="section section-ivory" id="preguntas">
+      <div class="container faq-container">
+        <div class="section-head reveal">
+          <p class="eyebrow eyebrow-dark">Antes de empezar</p>
+          <h2>Preguntas honestas.</h2>
+          <p class="section-sub">Las respuestas directas a lo que suele preguntarse antes de abrir Primordio por primera vez.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details open>
+            <summary>¿Primordio es realmente gratis?</summary>
+            <div class="faq-body">
+              <p>Sí. Puedes abrir la app ahora mismo desde el navegador sin costo, sin anuncios y sin venta de datos. Nuestro modelo sostenible se apoya en licencias congregacionales para iglesias que además financian el acceso gratuito de personas sin recursos.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Ya tengo una app de la Biblia. ¿Por qué usar Primordio?</summary>
+            <div class="faq-body">
+              <p>La mayoría de las apps bíblicas abren directamente a un capítulo largo cuando llegas con la mente saturada. Primordio te escucha primero en tu tensión real, te presenta la perícopa completa en su contexto original y traduce esa verdad en un paso posible de 24 horas.</p>
+            </div>
+          </details>
+          <details>
+            <summary>No tengo tiempo ni cabeza para leer mucho.</summary>
+            <div class="faq-body">
+              <p>No necesitas una hora. Basta con abrir Primordio unos minutos en la mañana o antes de dormir. En lugar de sumar otra exigencia religiosa, ordena el ruido y te deja con una verdad clara y una sola acción para hoy.</p>
+            </div>
+          </details>
+          <details>
+            <summary>¿La respuesta la inventa una inteligencia artificial libre?</summary>
+            <div class="faq-body">
+              <p>No. La búsqueda web está desactivada (<code>web_grounding: false</code>). Todas las citas y raíces léxicas provienen de nuestro corpus cerrado en Supabase: 10.358 perícopas VBL vectorizadas y 19.570 códigos Strong reales en hebreo y griego.</p>
+            </div>
+          </details>
+          <details>
+            <summary>¿Qué pasa con lo que comparto sobre mi vida?</summary>
+            <div class="faq-body">
+              <p>Tu proceso personal se guarda en tu propio dispositivo bajo arquitectura Local-First, protegido con PIN de 4 dígitos (SHA-256) y WebAuthn opcional. Puedes exportar un respaldo cifrado <code>.primordio</code> y tienes <code>share_consent: false</code> por defecto.</p>
+            </div>
+          </details>
+          <details>
+            <summary>¿Primordio sustituye a un psicólogo o a mi pastor?</summary>
+            <div class="faq-body">
+              <p>No. No hace diagnósticos clínicos ni promete curas médicas. Si detecta situaciones de abuso, violencia o crisis aguda, aplica el protocolo Axioma Cero: detiene cualquier reto de 21 días, contiene con serenidad humana y orienta hacia ayuda profesional y pastoral real.</p>
+            </div>
+          </details>
+          <details>
+            <summary>¿Funciona en Android y en iPhone sin instalar nada pesado?</summary>
+            <div class="faq-body">
+              <p>Sí. Es una Aplicación Web Progresiva (PWA) ligera que funciona de inmediato desde el enlace oficial y puedes añadir a tu pantalla de inicio en segundos. Mientras tanto, la publicación en Google Play Store avanza junto a nuestro Grupo Fundador.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CONVERSION SANCTUARY -->
+    <section class="section section-final">
+      <div class="container final-inner reveal">
+        <img src="assets/logo-512.png" alt="Primordio" class="final-logo" width="60" height="60">
+        <h2>No tienes que resolverlo todo esta noche.</h2>
+        <p>Solo dar un paso honesto y posible, acompañado por la Escritura en su contexto original.</p>
+        <div class="hero-cta-group final-ctas">
+          <a class="btn btn-gold btn-lg" href="https://primordio.us-javs14.workers.dev" target="_blank" rel="noopener">
+            Abrir Primordio gratis
+            <span aria-hidden="true" class="btn-arrow">→</span>
+          </a>
+          <button class="btn btn-outline-light btn-lg" id="copyAppLinkBtn" type="button">
+            Copiar enlace de la app
+          </button>
+        </div>
+        <p class="final-note" id="copyFeedback" role="status" aria-live="polite">
+          Sin anuncios · Privacidad local · Disponible en español para Android y iPhone
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#inicio" class="brand">
+          <img src="assets/logo-512.png" alt="Logo Primordio" class="brand-mark" width="28" height="28">
+          <span class="brand-name">PRIMORDIO</span>
+        </a>
+        <p class="footer-tagline">Un refugio para lo que no puedes cargar solo.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://primordio.us-javs14.workers.dev" target="_blank" rel="noopener">Abrir App (PWA)</a>
+        <a href="#experiencia">Cómo funciona</a>
+        <a href="#compartir">Compartir PNG</a>
+        <a href="#iglesias">Iglesias</a>
+        <a href="llms.txt">llms.txt (GEO)</a>
+      </div>
+
+      <p class="footer-copy">
+        © 2026 Primordio · Un proyecto de Jonathan Vázquez. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
