@@ -19,7 +19,7 @@ Primordio ("Un refugio para lo que no puedes cargar solo.") es un refugio digita
 
 ## 3. Política de privacidad y cumplimiento (#privacidad)
 
-- **Responsable:** Jonathan Vázquez · Primordio (`us.javs14@gmail.com`).
+- **Responsable:** Jonathan Vázquez · Primordio (`us.javs14@gmail.com` · WhatsApp `+58 424-1376644`: https://wa.me/584241376644).
 - **Almacenamiento local:** Los datos del proceso personal permanecen en el dispositivo del usuario.
 - **Seguridad local:** PIN de 4 dígitos con hash SHA-256, biometría opcional (WebAuthn) y respaldo local cifrado `.primordio`.
 - **Anonimato y cero publicidad:** 0% anuncios, 0% venta de datos y `share_consent: false` por defecto.
