@@ -1,271 +1,420 @@
 /* =====================================================================
-   PRIMORDIO — Interactividad Editorial y Motor Viral PNG 4:5
-   Sin dependencias externas. Rápido, accesible y respetuoso del usuario.
+   PRIMORDIO — Coreografía Interactiva Master 2027
    ===================================================================== */
 
 const APP_URL = "https://primordio.us-javs14.workers.dev";
 
-/* ---------- Datos reales de demostración (Strong verificados) ---------- */
-const SCENARIOS = {
+/* ---------- Escenarios reales con Verse Sheet y raíces verificadas ---------- */
+const TOPICS = {
   finanzas: {
-    prompt: '"Siento presión porque no me alcanza el dinero este mes y temo fallar a los míos."',
+    confession: "“No logro conciliar el sueño pensando que no alcanzará el dinero este mes.”",
+    rootCode: "G3309 · merimnaō",
+    rootTitle: "merimnaō (griego): dividir la mente",
+    rootMeaning: "En el griego del Nuevo Testamento, merimnaō describe una mente jalada en direcciones opuestas. La preocupación no multiplica el sustento de mañana: solo fragmenta tu claridad de hoy.",
+    rootContext: "Contexto histórico: En Mateo 6:25-34 Jesús habla al aire libre a familias trabajadoras de Galilea que vivían al día, recordándoles el valor que tienen delante del Padre.",
     modes: {
       cercano: {
         ref: "Mateo 6:25-34",
-        strong: "Contexto: Sermón del Monte",
-        text: "El afán divide la mente entre hoy y lo que todavía no llega. Jesús no niega tu responsabilidad: te recuerda que el Padre conoce esa necesidad real antes de que termine el día.",
-        step: "Revisa hoy la cifra exacta que falta sin entrar en pánico y comparte 10 minutos de oración honesta con tu casa antes de dormir."
+        body: "El afán parte tu mente entre hoy y lo que aún no ocurre. Jesús no minimiza las cuentas: te recuerda que tu Padre ya conoce esa necesidad real antes de que amanezca.",
+        step: "Revisa hoy la cifra exacta que falta con calma y entrega esa carga en oración antes de acostarte."
       },
       reflexivo: {
         ref: "Filipenses 4:6-7",
-        strong: "Perícopa completa",
-        text: "Pablo no habla desde comodidad, sino desde prisión. La paz de Dios actúa como guardia alrededor del corazón cuando entregas la carga con petición concreta en vez de darle vueltas en silencio.",
-        step: "Separa en tu mente lo que depende de ti hoy de lo que no puedes controlar esta noche, y actúa solo sobre el primer paso posible."
+        body: "Escrito desde una celda y no desde la comodidad: cuando presentas tu necesidad con gratitud en vez de cargarla a oscuras, la paz de Dios monta guardia sobre tus pensamientos.",
+        step: "Distingue esta noche lo que puedes gestionar mañana de lo que hoy corresponde soltar."
       },
       estudioso: {
-        ref: "Mateo 6:34 · VBL",
-        strong: "G3309 · merimnaō",
-        text: "El verbo griego merimnaō proviene de la raíz que significa dividir o distraer en partes. Preocuparse no resuelve el mañana: fragmenta tu atención en el presente.",
-        step: "Cierra las consultas de cuentas por hoy al caer la noche y protege un bloque real de descanso."
+        ref: "Mateo 6:34",
+        body: "El verbo merimnaō revela por qué el insomnio financiero agota tanto: intenta vivir dos días con las fuerzas de uno solo. Cada día recibe su propia provisión.",
+        step: "Cierra las cuentas al caer la noche y protege un bloque real de descanso en casa."
       }
     }
   },
-  agotamiento: {
-    prompt: '"Llego agotado a la noche y me cuesta sentir que tengo fe suficiente."',
+  cansancio: {
+    confession: "“Llego agotado a la noche y siento que me falta fe para seguir al mismo ritmo.”",
+    rootCode: "H7257 · rabats",
+    rootTitle: "rabats (hebreo): recostarse confiado",
+    rootMeaning: "En el Salmo 23:2, rabats pinta al rebaño que dobla las patas y descansa sin temor porque sabe que el Pastor permanece despierto vigilando el valle.",
+    rootContext: "Contexto histórico: David compone este cántico desde la experiencia real del desierto de Judea, donde el descanso del rebaño dependía por completo de la presencia del pastor.",
     modes: {
       cercano: {
         ref: "Salmo 127:2",
-        strong: "Cántico de descanso",
-        text: "No te falta fe por sentir cansancio. El cuerpo tiene límites diseñados por Dios. Incluso el sueño profundo es una forma concreta de confiar en que el mundo no depende de tus hombros.",
-        step: "Deja el teléfono fuera de la cama esta noche y date diez minutos de silencio antes de cerrar los ojos."
+        body: "No te falta fe por tener sueño o límites físicos. Dormir en paz también es una declaración de confianza en que Dios sigue gobernando mientras tú descansas.",
+        step: "Deja el teléfono fuera del alcance de la cama esta noche y regálate diez minutos de silencio."
       },
       reflexivo: {
         ref: "Marcos 6:31",
-        strong: "Perícopa completa",
-        text: "Antes de atender a la multitud hambrienta, Jesús apartó a sus discípulos para descansar un poco. Bajar el ritmo no es rendirse: es obedecer al mismo que te llamó.",
-        step: "Cancela hoy una distracción nocturna innecesaria y reemplázala por descanso real sin culpa."
+        body: "En medio de una multitud urgente, Jesús apartó a sus discípulos a un lugar tranquilo para descansar un poco. Detenerse a tiempo también es obediencia.",
+        step: "Suelta hoy una obligación autoimpuesta que nadie te pidió y recupera una hora de reposo."
       },
       estudioso: {
-        ref: "Salmo 23:2 · VBL",
-        strong: "H7257 · rabats",
-        text: "El verbo hebreo rabats describe al rebaño que se recuesta seguro en pastos verdes. No es pasividad vacía: es reposo bajo cuidado activo del Pastor.",
-        step: "Baja el brillo y el ruido de pantallas 30 minutos antes de dormir hoy."
+        ref: "Salmo 23:2",
+        body: "La raíz hebrea rabats muestra que el descanso bíblico no es evasión ni pereza: es reposo consciente bajo el cuidado activo del Pastor.",
+        step: "Apaga las notificaciones treinta minutos antes de dormir hoy."
       }
     }
   },
-  familia: {
-    prompt: '"Discutí en casa por una tontería y ahora hay un silencio pesado entre nosotros."',
+  hogar: {
+    confession: "“Hablé con dureza en casa por el estrés y ahora pesa un silencio frío.”",
+    rootCode: "G1515 · eirēnē",
+    rootTitle: "eirēnē (griego) / shalom: volver a unir",
+    rootMeaning: "Proviene del verbo eirō (unir o entrelazar lo que se había separado). La paz bíblica en el hogar no es callar para evitar roces, sino restaurar el vínculo con humildad.",
+    rootContext: "Contexto histórico: Las cartas a Éfeso y Colosas enseñaban a familias reales a desactivar el orgullo cotidiano antes de que se pusiera el sol.",
     modes: {
       cercano: {
         ref: "Efesios 4:26-27",
-        strong: "Reconciliación diaria",
-        text: "Dejar que el enojo se enfríe en silencio endurece el vínculo. Reconocer el tono que dolió no es perder la razón: es cuidar la paz del hogar que vale más que una discusión.",
-        step: "Da el primer paso hoy con una frase breve y sincera: \"No debí hablarte así, quiero escuchar lo que te pesa\"."
+        body: "Dejar que la herida se enfríe toda la noche levanta muros innecesarios. Dar el primer paso no es perder la razón: es cuidar a quienes más amas.",
+        step: "Acércate hoy con sencillez y di: “No debí hablarte con ese tono, quiero escucharte.”"
       },
       reflexivo: {
         ref: "Santiago 1:19",
-        strong: "Perícopa completa",
-        text: "La prisa por defenderse suele apagar la capacidad de escuchar. Cuando bajas la velocidad de tus respuestas, la gracia encuentra espacio para sanar la tensión.",
-        step: "En tu próxima conversación difícil hoy, escucha completo antes de responder una sola palabra."
+        body: "La prisa por justificarnos apaga la ternura. Cuando eliges ser pronto para oír y tardo para responder, la gracia desarma la tensión en minutos.",
+        step: "En tu próxima conversación en casa, escucha hasta el final sin interrumpir."
       },
       estudioso: {
-        ref: "Colosenses 3:15 · VBL",
-        strong: "G1515 · eirēnē",
-        text: "El término griego eirēnē y su raíz hebrea shalom (H7965) significan integridad y armonía restaurada, no simplemente ausencia de ruido o evasión.",
-        step: "Propón un momento corto de calma hoy para cerrar el día en paz, sin esperar que la otra persona ceda primero."
+        ref: "Colosenses 3:15",
+        body: "Que la eirēnē de Cristo gobierne significa dejar que su gracia actúe como árbitro cuando el orgullo quiere tener la última palabra.",
+        step: "Propón un gesto breve de paz esta misma noche antes de cerrar el día."
       }
     }
   }
 };
 
-const EXPLORER_STEPS = [
+const MOMENTS = [
   {
-    kicker: "Bloque 01 · Validación honesta",
-    title: "Nombrar lo que pesa sin culpa ni prisa",
-    quote: "Reconoces que la presión financiera de este mes te está agotando y que temes fallar a los tuyos. No hace falta fingir calma para empezar.",
-    detail: "Antes de citar un versículo, Primordio recoge con sobriedad la tensión real que traes. Sin aperturas robóticas, sin condena y sin clichés motivacionales.",
-    meta: ["Tono pastoral y directo", "Cero sermones que aplasten"]
+    tag: "Tiempo 01 · Honestidad sin juicio",
+    title: "Un lugar tranquilo donde no hace falta fingir",
+    scripture: "“Llego al final del día sin fuerzas y con miedo de fallar en casa. No sé ni por dónde empezar a orar.”",
+    note: "Primordio recibe tu situación tal como está. Sin frases robóticas, sin reproches y sin prisa por darte una receta superficial.",
+    chips: ["Voz cercana y sobria", "Privado en tu teléfono"]
   },
   {
-    kicker: "Bloque 02 · Perícopa en contexto",
-    title: "Verse Sheet completo, nunca un verso aislado",
-    quote: "Mateo 6:25-34 no habla de ignorar las cuentas, sino de quién sostiene tu vida mientras haces tu parte. En el Sermón del Monte, Jesús se dirige a personas que conocían el hambre y la incertidumbre diaria.",
-    detail: "Cada respuesta presenta el pasaje completo desde el corpus VBL vectorizado en servidor privado, respetando el contexto histórico, literario y teológico.",
-    meta: ["10.358 perícopas VBL", "web_grounding: false"]
+    tag: "Tiempo 02 · Pasaje íntegro",
+    title: "La Palabra leída en su marco original",
+    scripture: "“Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar. Llevad mi yugo sobre vosotros...” · Mateo 11:28-30",
+    note: "En lugar de recortar medio versículo fuera de lugar, lees el pasaje completo entendiendo a quién hablaba Jesús y por qué su yugo trae descanso y no peso religioso.",
+    chips: ["10.358 pasajes completos", "Gracia sobre condena"]
   },
   {
-    kicker: "Bloque 03 · Raíz original Strong",
-    title: "Hebreo y griego verificables al instante",
-    quote: "G3309 · merimnaō (griego): dividir o jalar la mente en direcciones opuestas. El afán no multiplica tus recursos; solo fragmenta tu claridad para actuar hoy.",
-    detail: "Cuando activas el modo Estudioso, Primordio entrega códigos Strong exactos del corpus cerrado para profundizar en el sentido original sin inventar definiciones.",
-    meta: ["19.570 códigos Strong reales", "Corpus cerrado verificado"]
+    tag: "Tiempo 03 · Idiomas originales",
+    title: "Raíces hebreas y griegas al alcance de un toque",
+    scripture: "anapauō (G373 · griego): dar alivio, permitir que alguien recupere el aliento tras un camino largo.",
+    note: "Con un toque abres el significado real del término original en español claro, verificado sobre léxicos bíblicos cerrados.",
+    chips: ["19.570 raíces verificadas", "Cero improvisación"]
   },
   {
-    kicker: "Bloque 04 · Paso de 24 horas",
-    title: "Una acción concreta y posible para hoy",
-    quote: "Durante las próximas 24 horas: revisa el monto exacto que falta con la cabeza fría, comparte diez minutos de oración honesta en casa y cierra la discusión antes de dormir.",
-    detail: "La verdad bíblica no se queda en teoría. Primordio la aterriza en un micro-paso observable que puedes evaluar al día siguiente sin culpa.",
-    meta: ["Obediencia práctica", "Plan opcional de 21 días"]
+    tag: "Tiempo 04 · Obediencia posible",
+    title: "Un único paso para las próximas 24 horas",
+    scripture: "Paso de hoy: Apaga las pantallas veinte minutos antes de dormir, respira en silencio y entrega en oración esa conversación pendiente.",
+    note: "La fe aterriza en la vida real cuando dejas la saturación y cumples un paso pequeño, humano y observable hoy mismo.",
+    chips: ["Acción concreta en 24 h", "Continúa en 21 días"]
   }
 ];
 
-const PHASES = {
-  raiz: {
-    days: "Días 1 a 7 · Fase 01",
-    title: "Raíz",
-    body: "Nombrar la tensión real con honestidad y anclarla en una perícopa completa desde el Evangelio y la gracia. Dejas atrás el piloto automático y ordenas lo que hoy más te pesa."
+const STAGES_21 = [
+  {
+    range: [1, 7],
+    title: "Raíz · Días 1 al 7",
+    body: "Sales del piloto automático. Nombras la tensión real sin máscaras y anclas la mente durante una semana en un pasaje completo desde el Evangelio.",
+    example: "Ejemplo real de día 3: Cinco minutos de silencio al despertar antes de mirar cualquier mensaje."
   },
-  practica: {
-    days: "Días 8 a 14 · Fase 02",
-    title: "Práctica",
-    body: "Llevar esa verdad a micro-pasos observables en la vida cotidiana: cuidado del descanso, conversaciones sinceras y pausas breves lejos de las pantallas."
+  {
+    range: [8, 14],
+    title: "Práctica · Días 8 al 14",
+    body: "La verdad pasa de la mente a tus gestos diarios: cómo descansas, cómo respondes bajo presión en casa y qué decides soltar a tiempo.",
+    example: "Ejemplo real de día 11: Escuchar completo a tu cónyuge o a un hijo hoy sin mirar el teléfono."
   },
-  consolidacion: {
-    days: "Días 15 a 21 · Fase 03",
-    title: "Consolidación",
-    body: "Sostener el hábito con calma, evaluar con sinceridad cuánto te ayudó (Mucho, Algo o Poco) y cerrar el ciclo con serenidad, listo para tu siguiente paso."
+  {
+    range: [15, 21],
+    title: "Consolidación · Días 15 al 21",
+    body: "El paso deja de ser un esfuerzo aislado y se vuelve parte de tu ritmo. Al día 21 evalúas con calma cuánto ayudó (Mucho, Algo o Poco), sin culpa.",
+    example: "Ejemplo real de día 21: Cerrar la semana agradeciendo el camino recorrido y eligiendo qué hábito conservar."
   }
-};
-
-const SHARE_QUOTES = [
-  "No te falta fe por llegar agotado a la noche.",
-  "Bajar la velocidad también es obedecer.",
-  "No necesitas cambiar tu vida hoy. Solo dar un paso honesto en las próximas 24 horas.",
-  "Un refugio para lo que no puedes cargar solo."
 ];
 
-/* ---------- Utilidades UI ---------- */
+const POSTCARDS = [
+  {
+    kicker: "PARA ESTA NOCHE",
+    quote: "No te falta fe por llegar agotado a la noche.",
+    sub: "Un refugio para lo que no puedes cargar solo."
+  },
+  {
+    kicker: "PAUSA NECESARIA",
+    quote: "Bajar la velocidad también es obedecer.",
+    sub: "Cinco minutos en silencio valen más que una hora de ruido."
+  },
+  {
+    kicker: "SOLO POR HOY",
+    quote: "No necesitas cambiar tu vida hoy. Solo dar un paso honesto.",
+    sub: "Donde la crisis se convierte en un nuevo hábito."
+  },
+  {
+    kicker: "ACOMPAÑAMIENTO",
+    quote: "Un refugio para lo que no puedes cargar solo.",
+    sub: "La Escritura en su sentido original para tu vida diaria."
+  }
+];
+
 document.addEventListener("DOMContentLoaded", () => {
-  initHeader();
-  initPhonePreview();
-  initExplorer();
-  initPhases();
-  initShareCanvas();
-  initCopyLink();
-  initRevealObserver();
+  initNavigation();
+  initAmbientLightCanvas();
+  initHeroCounters();
+  initPhoneExperience();
+  initContrastSwitch();
+  initChoreoMoments();
+  initHabitArc21();
+  initPostcardGallery();
+  initPricingSwitch();
+  initScrollReveal();
 });
 
-function initHeader() {
-  const header = document.getElementById("siteHeader");
-  const toggle = document.getElementById("menuToggle");
-  const drawer = document.getElementById("mobileDrawer");
+/* ---------- 1. Navegación, Progreso y Barra Flotante ---------- */
+function initNavigation() {
+  const topbar = document.getElementById("topbar");
+  const line = document.getElementById("readingLine");
+  const floatCta = document.getElementById("mobileFloatCta");
+  const burger = document.getElementById("burgerBtn");
+  const sheet = document.getElementById("mobileSheet");
+  const closing = document.getElementById("cierre");
 
   const onScroll = () => {
-    header.classList.toggle("is-scrolled", window.scrollY > 28);
+    const y = window.scrollY;
+    topbar.classList.toggle("is-scrolled", y > 24);
+
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    if (line && total > 0) {
+      line.style.width = `${Math.min(100, (y / total) * 100)}%`;
+    }
+
+    if (floatCta) {
+      const closingTop = closing ? closing.getBoundingClientRect().top : 9999;
+      const show = y > 560 && closingTop > window.innerHeight * 0.75;
+      floatCta.classList.toggle("is-shown", show);
+      floatCta.setAttribute("aria-hidden", String(!show));
+    }
   };
+
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  if (toggle && drawer) {
-    toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      drawer.hidden = expanded;
+  if (burger && sheet) {
+    burger.addEventListener("click", () => {
+      const open = burger.getAttribute("aria-expanded") === "true";
+      burger.setAttribute("aria-expanded", String(!open));
+      sheet.hidden = open;
     });
-    drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        toggle.setAttribute("aria-expanded", "false");
-        drawer.hidden = true;
+    sheet.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        burger.setAttribute("aria-expanded", "false");
+        sheet.hidden = true;
       });
     });
   }
 }
 
-function initPhonePreview() {
-  let currentScenario = "finanzas";
-  let currentMode = "cercano";
-  const promptEl = document.getElementById("phonePrompt");
-  const respEl = document.getElementById("phoneResponse");
+/* ---------- 2. Luz matinal y partículas doradas de santuario (60fps) ---------- */
+function initAmbientLightCanvas() {
+  const canvas = document.getElementById("lightDustCanvas");
+  const photo = document.getElementById("heroPhoto");
+  if (!canvas) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const render = () => {
-    const s = SCENARIOS[currentScenario];
-    const m = s.modes[currentMode];
-    promptEl.textContent = s.prompt;
-    respEl.innerHTML = `
-      <div class="resp-ref">
-        <strong>${m.ref}</strong>
-        <span class="resp-strong">${m.strong}</span>
-      </div>
-      <p class="resp-text">${m.text}</p>
-      <div class="resp-step">
-        <b>Paso de 24 horas</b>
-        ${m.step}
-      </div>
-    `;
+  const ctx = canvas.getContext("2d");
+  let w = 0;
+  let h = 0;
+  let active = true;
+
+  const resize = () => {
+    w = canvas.width = canvas.offsetWidth;
+    h = canvas.height = canvas.offsetHeight;
+  };
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
+
+  const motes = Array.from({ length: 26 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 0.9 + Math.random() * 1.9,
+    vx: 0.00008 + Math.random() * 0.00014,
+    vy: -0.00006 - Math.random() * 0.00012,
+    a: 0.14 + Math.random() * 0.34,
+    phase: Math.random() * Math.PI * 2
+  }));
+
+  const io = new IntersectionObserver((entries) => {
+    active = entries[0].isIntersecting;
+  });
+  io.observe(canvas);
+
+  let t = 0;
+  const tick = () => {
+    if (active && w > 0 && h > 0) {
+      t += 0.012;
+      ctx.clearRect(0, 0, w, h);
+
+      // Haz diagonal suave de luz cálida
+      const beam = ctx.createLinearGradient(w * 0.15, 0, w * 0.85, h * 0.9);
+      beam.addColorStop(0, "rgba(197, 178, 110, 0.07)");
+      beam.addColorStop(0.5, "rgba(197, 178, 110, 0.025)");
+      beam.addColorStop(1, "rgba(19, 32, 24, 0)");
+      ctx.fillStyle = beam;
+      ctx.fillRect(0, 0, w, h);
+
+      for (const m of motes) {
+        m.x += m.vx;
+        m.y += m.vy;
+        if (m.x > 1.04) m.x = -0.04;
+        if (m.y < -0.04) m.y = 1.04;
+        const pulse = m.a * (0.65 + 0.35 * Math.sin(t + m.phase));
+        ctx.beginPath();
+        ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(216, 198, 134, ${pulse.toFixed(3)})`;
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  if (photo) {
+    window.addEventListener("scroll", () => {
+      const y = Math.min(window.scrollY, 680);
+      photo.style.transform = `scale(1.05) translate3d(0, ${y * 0.12}px, 0)`;
+    }, { passive: true });
+  }
+}
+
+/* ---------- 3. Contadores suaves en el Hero ---------- */
+function initHeroCounters() {
+  const els = document.querySelectorAll("[data-count]");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  els.forEach((el) => {
+    const target = Number(el.dataset.count);
+    const start = performance.now();
+    const dur = 1250;
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(target * eased);
+      el.textContent = val.toLocaleString("es-ES");
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------- 4. Teléfono Interactivo + Verse Sheet ---------- */
+function initPhoneExperience() {
+  let currentTopic = "finanzas";
+  let currentMode = "cercano";
+
+  const chassis = document.getElementById("phoneChassis");
+  const confessionEl = document.getElementById("pConfession");
+  const cardEl = document.getElementById("pReadingCard");
+  const sliderPill = document.getElementById("pSliderPill");
+  const sheet = document.getElementById("pVerseSheet");
+  const sheetCode = document.getElementById("sheetStrongCode");
+  const sheetTitle = document.getElementById("sheetTitle");
+  const sheetMeaning = document.getElementById("sheetMeaning");
+  const sheetContext = document.getElementById("sheetContext");
+  const sheetClose = document.getElementById("sheetCloseBtn");
+
+  const openSheet = () => {
+    const t = TOPICS[currentTopic];
+    sheetCode.textContent = t.rootCode;
+    sheetTitle.textContent = t.rootTitle;
+    sheetMeaning.textContent = t.rootMeaning;
+    sheetContext.textContent = t.rootContext;
+    sheet.classList.add("is-open");
+    sheet.setAttribute("aria-hidden", "false");
   };
 
-  document.querySelectorAll(".scenario-tab").forEach((btn) => {
+  const closeSheet = () => {
+    sheet.classList.remove("is-open");
+    sheet.setAttribute("aria-hidden", "true");
+  };
+
+  const render = (animate = false) => {
+    const t = TOPICS[currentTopic];
+    const m = t.modes[currentMode];
+
+    const apply = () => {
+      confessionEl.textContent = t.confession;
+      cardEl.innerHTML = `
+        <div class="rc-top">
+          <strong>${m.ref}</strong>
+          <button class="rc-root-btn" type="button" id="openRootBtn" title="Ver raíz original">
+            <span>${t.rootCode}</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <p class="rc-body">${m.body}</p>
+        <div class="rc-step">
+          <b>Paso de 24 horas</b>
+          ${m.step}
+        </div>
+      `;
+      const rootBtn = document.getElementById("openRootBtn");
+      if (rootBtn) rootBtn.addEventListener("click", openSheet);
+      cardEl.classList.remove("is-fading");
+    };
+
+    if (animate) {
+      cardEl.classList.add("is-fading");
+      setTimeout(apply, 150);
+    } else {
+      apply();
+    }
+  };
+
+  document.querySelectorAll(".p-pill").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".scenario-tab").forEach((b) => {
+      document.querySelectorAll(".p-pill").forEach((b) => {
         b.classList.remove("is-active");
         b.setAttribute("aria-selected", "false");
       });
       btn.classList.add("is-active");
       btn.setAttribute("aria-selected", "true");
-      currentScenario = btn.dataset.scenario;
-      render();
+      currentTopic = btn.dataset.topic;
+      closeSheet();
+      render(true);
     });
   });
 
-  document.querySelectorAll(".mode-btn").forEach((btn) => {
+  document.querySelectorAll(".p-mode").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("is-active"));
+      document.querySelectorAll(".p-mode").forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
       currentMode = btn.dataset.mode;
-      render();
+      const idx = Number(btn.dataset.idx);
+      if (sliderPill) sliderPill.style.transform = `translateX(${idx * 100}%)`;
+      closeSheet();
+      render(true);
     });
   });
 
-  render();
-}
+  if (sheetClose) sheetClose.addEventListener("click", closeSheet);
 
-function initExplorer() {
-  const panel = document.getElementById("explorerPanel");
-  const buttons = document.querySelectorAll(".explorer-step");
-
-  const render = (index) => {
-    const step = EXPLORER_STEPS[index];
-    panel.innerHTML = `
-      <div>
-        <p class="panel-kicker">${step.kicker}</p>
-        <h3>${step.title}</h3>
-        <blockquote>${step.quote}</blockquote>
-        <p class="panel-detail">${step.detail}</p>
-      </div>
-      <div class="panel-meta-strip">
-        ${step.meta.map((item) => `<span>· ${item}</span>`).join("")}
-      </div>
-    `;
-  };
-
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      buttons.forEach((b) => {
-        b.classList.remove("is-active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("is-active");
-      btn.setAttribute("aria-selected", "true");
-      render(Number(btn.dataset.step));
+  if (chassis && window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    chassis.addEventListener("mousemove", (e) => {
+      const r = chassis.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      chassis.style.transform = `perspective(950px) rotateY(${px * 4.2}deg) rotateX(${py * -4.2}deg)`;
     });
-  });
+    chassis.addEventListener("mouseleave", () => {
+      chassis.style.transform = "";
+    });
+  }
 
-  render(0);
+  render(false);
 }
 
-function initPhases() {
-  const detail = document.getElementById("phaseDetail");
-  const tabs = document.querySelectorAll(".phase-tab");
-
-  const render = (key) => {
-    const p = PHASES[key];
-    detail.innerHTML = `
-      <span class="phase-days">${p.days}</span>
-      <h3>${p.title}</h3>
-      <p>${p.body}</p>
-    `;
-  };
-
+/* ---------- 5. Contraste Interactivo ---------- */
+function initContrastSwitch() {
+  const grid = document.getElementById("transformGrid");
+  const tabs = document.querySelectorAll(".t-tab");
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       tabs.forEach((t) => {
@@ -274,182 +423,325 @@ function initPhases() {
       });
       tab.classList.add("is-active");
       tab.setAttribute("aria-selected", "true");
-      render(tab.dataset.phase);
+      if (grid) grid.dataset.active = tab.dataset.view;
+    });
+  });
+}
+
+/* ---------- 6. Cuatro Tiempos Coreografiados ---------- */
+function initChoreoMoments() {
+  const win = document.getElementById("choreoWindow");
+  const steps = document.querySelectorAll(".c-step");
+
+  const render = (idx, animate = false) => {
+    const m = MOMENTS[idx];
+    const apply = () => {
+      win.innerHTML = `
+        <span class="cw-tag">${m.tag}</span>
+        <h3>${m.title}</h3>
+        <blockquote class="cw-scripture">${m.scripture}</blockquote>
+        <p class="cw-note">${m.note}</p>
+        <div class="cw-footer">
+          ${m.chips.map((c) => `<span class="cw-chip">${c}</span>`).join("")}
+        </div>
+      `;
+      win.classList.remove("is-swapping");
+    };
+    if (animate) {
+      win.classList.add("is-swapping");
+      setTimeout(apply, 160);
+    } else {
+      apply();
+    }
+  };
+
+  steps.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      steps.forEach((s) => {
+        s.classList.remove("is-active");
+        s.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-selected", "true");
+      render(Number(btn.dataset.moment), true);
     });
   });
 
-  render("raiz");
+  render(0, false);
 }
 
-/* ---------- Generador de Imagen PNG 4:5 (1080 × 1350) ---------- */
-function initShareCanvas() {
-  const canvas = document.getElementById("shareCanvas");
+/* ---------- 7. Arco de 21 Días ---------- */
+function initHabitArc21() {
+  const arc = document.getElementById("daysArc");
+  const box = document.getElementById("stageBox");
+  const pills = document.querySelectorAll(".s-pill");
+  if (!arc || !box) return;
+
+  arc.innerHTML = Array.from({ length: 21 }, (_, i) => `<span class="day-node" data-day="${i + 1}"></span>`).join("");
+  const nodes = arc.querySelectorAll(".day-node");
+
+  const render = (idx, animate = false) => {
+    const st = STAGES_21[idx];
+    nodes.forEach((n) => {
+      const d = Number(n.dataset.day);
+      n.classList.toggle("is-lit", d <= st.range[1]);
+      n.classList.toggle("is-gold", d >= st.range[0] && d <= st.range[1]);
+    });
+
+    const apply = () => {
+      box.innerHTML = `
+        <h3>${st.title}</h3>
+        <p>${st.body}</p>
+        <div class="stage-example">${st.example}</div>
+      `;
+      box.classList.remove("is-fading");
+    };
+
+    if (animate) {
+      box.classList.add("is-fading");
+      setTimeout(apply, 140);
+    } else {
+      apply();
+    }
+  };
+
+  pills.forEach((p) => {
+    p.addEventListener("click", () => {
+      pills.forEach((x) => {
+        x.classList.remove("is-active");
+        x.setAttribute("aria-selected", "false");
+      });
+      p.classList.add("is-active");
+      p.setAttribute("aria-selected", "true");
+      render(Number(p.dataset.stage), true);
+    });
+  });
+
+  render(0, false);
+}
+
+/* ---------- 8. Galería Visual de Postales con Logo Oficial ---------- */
+function initPostcardGallery() {
+  const canvas = document.getElementById("postcardCanvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
-  const feedback = document.getElementById("shareFeedback");
-  const downloadBtn = document.getElementById("downloadPngBtn");
-  const waBtn = document.getElementById("shareWhatsappBtn");
+  const toast = document.getElementById("postcardToast");
 
-  let selectedQuote = 0;
-  let theme = "dark";
-  const logo = new Image();
-  logo.crossOrigin = "anonymous";
-  logo.src = "assets/logo-512.png";
+  let index = 0;
+  let finish = "emerald";
 
-  const drawWrappedText = (text, x, y, maxWidth, lineHeight) => {
+  const emblemImg = new Image();
+  emblemImg.src = "assets/logo-emblem.png";
+  const fullIconImg = new Image();
+  fullIconImg.src = "assets/logo-1024.jpg";
+
+  const drawWrapped = (text, x, y, maxW, lineH) => {
     const words = text.split(" ");
     const lines = [];
-    let line = "";
-    for (const word of words) {
-      const test = line ? `${line} ${word}` : word;
-      if (ctx.measureText(test).width > maxWidth && line) {
-        lines.push(line);
-        line = word;
+    let cur = "";
+    for (const w of words) {
+      const test = cur ? `${cur} ${w}` : w;
+      if (ctx.measureText(test).width > maxW && cur) {
+        lines.push(cur);
+        cur = w;
       } else {
-        line = test;
+        cur = test;
       }
     }
-    if (line) lines.push(line);
-
-    const startY = y - ((lines.length - 1) * lineHeight) / 2;
-    lines.forEach((ln, i) => {
-      ctx.fillText(ln, x, startY + i * lineHeight);
-    });
+    if (cur) lines.push(cur);
+    const startY = y - ((lines.length - 1) * lineH) / 2;
+    lines.forEach((l, i) => ctx.fillText(l, x, startY + i * lineH));
   };
 
   const draw = () => {
     const w = canvas.width;
     const h = canvas.height;
-    const isDark = theme === "dark";
+    const card = POSTCARDS[index];
+    const isDark = finish === "emerald";
 
-    // Fondo editorial
     if (isDark) {
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#132018");
-      grad.addColorStop(0.65, "#192d24");
-      grad.addColorStop(1, "#0f1a14");
-      ctx.fillStyle = grad;
+      const g = ctx.createRadialGradient(w * 0.5, h * 0.22, 40, w * 0.5, h * 0.5, h * 0.85);
+      g.addColorStop(0, "#1d3124");
+      g.addColorStop(0.5, "#132018");
+      g.addColorStop(1, "#0b140f");
+      ctx.fillStyle = g;
     } else {
       ctx.fillStyle = "#FAF8F4";
     }
     ctx.fillRect(0, 0, w, h);
 
-    // Marco minimalista en Oro Antiguo
-    ctx.strokeStyle = isDark ? "rgba(197, 178, 110, 0.45)" : "rgba(197, 178, 110, 0.72)";
+    // Doble marco editorial fino en Oro Antiguo
+    ctx.strokeStyle = isDark ? "rgba(197, 178, 110, 0.44)" : "rgba(197, 178, 110, 0.75)";
     ctx.lineWidth = 2;
-    ctx.strokeRect(54, 54, w - 108, h - 108);
+    ctx.strokeRect(52, 52, w - 104, h - 104);
 
-    // Logo centrado
-    if (logo.complete && logo.naturalWidth > 0) {
-      const size = 112;
+    // Emblema original (Cruz de nogal + corona de espinas formando la P)
+    if (emblemImg.complete && emblemImg.naturalWidth > 0) {
+      const sz = 188;
       ctx.save();
-      ctx.beginPath();
-      ctx.roundRect((w - size) / 2, 130, size, size, 18);
-      ctx.clip();
-      ctx.drawImage(logo, (w - size) / 2, 130, size, size);
+      ctx.shadowColor = isDark ? "rgba(0, 0, 0, 0.5)" : "rgba(19, 32, 24, 0.16)";
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 8;
+      ctx.drawImage(emblemImg, (w - sz) / 2, 118, sz, sz);
       ctx.restore();
     }
 
-    // Eyebrow marca
     ctx.textAlign = "center";
+
+    // Kicker legible incluso en miniatura móvil
     ctx.fillStyle = isDark ? "#C5B26E" : "#2A4B42";
-    ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText("P R I M O R D I O", w / 2, 300);
+    ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "5px";
+    ctx.fillText(card.kicker, w / 2, 366);
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
-    // Línea divisoria superior
-    ctx.fillStyle = "#C5B26E";
-    ctx.fillRect(w / 2 - 44, 344, 88, 2);
-
-    // Frase principal en serif editorial
+    // Frase central en Newsreader de alto impacto
     ctx.fillStyle = isDark ? "#FAF8F4" : "#132018";
-    ctx.font = '500 64px "Fraunces", Georgia, serif';
-    drawWrappedText(`“${SHARE_QUOTES[selectedQuote]}”`, w / 2, h / 2 + 12, w - 210, 86);
+    ctx.font = '500 80px "Newsreader", Georgia, serif';
+    drawWrapped(`“${card.quote}”`, w / 2, h / 2 + 30, w - 190, 102);
 
-    // Línea divisoria inferior
+    // Filete oro
     ctx.fillStyle = "#C5B26E";
-    ctx.fillRect(w / 2 - 44, h - 280, 88, 2);
+    ctx.fillRect(w / 2 - 48, h - 300, 96, 2.5);
 
-    // Subtítulo editorial
-    ctx.fillStyle = isDark ? "rgba(250, 248, 244, 0.78)" : "#4B5850";
-    ctx.font = '400 26px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText("Un refugio para lo que no puedes cargar solo.", w / 2, h - 220);
+    // Subtítulo cálido envuelto con nitidez
+    ctx.fillStyle = isDark ? "rgba(250, 248, 244, 0.84)" : "#4B5950";
+    ctx.font = '400 33px "Plus Jakarta Sans", sans-serif';
+    drawWrapped(card.sub, w / 2, h - 224, w - 200, 44);
 
-    // Pie sobrio
-    ctx.fillStyle = isDark ? "rgba(197, 178, 110, 0.85)" : "#2A4B42";
-    ctx.font = '500 20px "JetBrains Mono", monospace';
-    ctx.fillText("primordio.us-javs14.workers.dev", w / 2, h - 140);
+    // Marca limpia
+    ctx.fillStyle = isDark ? "#D8C686" : "#132018";
+    ctx.font = '600 44px "Newsreader", Georgia, serif';
+    ctx.fillText("Primordio", w / 2, h - 124);
   };
 
-  logo.addEventListener("load", draw);
+  // Soporte táctil swipe izquierda/derecha en móvil
+  let touchStartX = 0;
+  canvas.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+  canvas.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) > 40) {
+      index = dx < 0
+        ? (index + 1) % POSTCARDS.length
+        : (index - 1 + POSTCARDS.length) % POSTCARDS.length;
+      syncDots();
+      draw();
+    }
+  }, { passive: true });
+
+  const syncDots = () => {
+    document.querySelectorAll(".p-dot").forEach((d, i) => {
+      const active = i === index;
+      d.classList.toggle("is-active", active);
+      d.setAttribute("aria-selected", String(active));
+    });
+  };
+
+  emblemImg.addEventListener("load", draw);
+  fullIconImg.addEventListener("load", draw);
   document.fonts.ready.then(draw);
   draw();
 
-  document.querySelectorAll(".quote-option").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".quote-option").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      selectedQuote = Number(btn.dataset.quote);
+  document.querySelectorAll(".p-dot").forEach((dot) => {
+    dot.addEventListener("click", () => {
+      index = Number(dot.dataset.card);
+      syncDots();
       draw();
     });
   });
 
-  document.querySelectorAll(".theme-btn").forEach((btn) => {
+  document.getElementById("prevCardBtn")?.addEventListener("click", () => {
+    index = (index - 1 + POSTCARDS.length) % POSTCARDS.length;
+    syncDots();
+    draw();
+  });
+
+  document.getElementById("nextCardBtn")?.addEventListener("click", () => {
+    index = (index + 1) % POSTCARDS.length;
+    syncDots();
+    draw();
+  });
+
+  document.querySelectorAll(".finish-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("is-active"));
+      document.querySelectorAll(".finish-btn").forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
-      theme = btn.dataset.canvasTheme;
+      finish = btn.dataset.finish;
       draw();
     });
   });
 
-  downloadBtn.addEventListener("click", () => {
-    const link = document.createElement("a");
-    link.download = `primordio-frase-${selectedQuote + 1}.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-    feedback.textContent = "Imagen 4:5 descargada (1080 × 1350 px). Lista para WhatsApp o Instagram.";
-  });
+  const downloadPng = () => {
+    const a = document.createElement("a");
+    a.download = `primordio-postal-${index + 1}.png`;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+    toast.textContent = "Postal guardada en alta calidad.";
+  };
 
-  waBtn.addEventListener("click", () => {
-    const text = `“${SHARE_QUOTES[selectedQuote]}”\n\nPrimordio: un refugio para lo que no puedes cargar solo.\n${APP_URL}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    feedback.textContent = "Abriendo WhatsApp con la frase lista para compartir.";
-  });
-}
+  document.getElementById("downloadCardBtn")?.addEventListener("click", downloadPng);
 
-function initCopyLink() {
-  const btn = document.getElementById("copyAppLinkBtn");
-  const fb = document.getElementById("copyFeedback");
-  if (!btn || !fb) return;
-
-  btn.addEventListener("click", async () => {
+  document.getElementById("shareNativeBtn")?.addEventListener("click", async () => {
+    const card = POSTCARDS[index];
     try {
-      await navigator.clipboard.writeText(APP_URL);
-      fb.textContent = "Enlace copiado. Compártelo con alguien que hoy necesite un respiro.";
+      const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+      const file = new File([blob], `primordio-${index + 1}.png`, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: "Primordio",
+          text: `“${card.quote}” · Primordio`
+        });
+        toast.textContent = "Postal lista para enviar.";
+        return;
+      }
     } catch {
-      fb.textContent = `Enlace oficial: ${APP_URL}`;
+      /* Si el usuario cancela o el navegador no soporta archivos, cae a WhatsApp */
     }
+    const text = `“${card.quote}”\n\nPrimordio: un refugio para lo que no puedes cargar solo.\n${APP_URL}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    toast.textContent = "Abriendo WhatsApp para compartir.";
   });
 }
 
-function initRevealObserver() {
+/* ---------- 9. Planes Anual / Mensual ---------- */
+function initPricingSwitch() {
+  const amount = document.getElementById("proAmount");
+  const note = document.getElementById("proNote");
+  document.querySelectorAll(".cycle-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".cycle-btn").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      if (btn.dataset.cycle === "annual") {
+        amount.innerHTML = "$39.99<small> / año</small>";
+        note.textContent = "Menos de $3.35 al mes para profundizar sin límites cada día.";
+      } else {
+        amount.innerHTML = "$4.99<small> / mes</small>";
+        note.textContent = "Flexibilidad mes a mes, cancelable en cualquier momento.";
+      }
+    });
+  });
+}
+
+/* ---------- 10. Scroll Reveal ---------- */
+function initScrollReveal() {
   const items = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
     items.forEach((el) => el.classList.add("is-visible"));
     return;
   }
-
-  const observer = new IntersectionObserver(
+  const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+          io.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.14 }
+    { threshold: 0.13 }
   );
-
-  items.forEach((el) => observer.observe(el));
+  items.forEach((el) => io.observe(el));
 }
