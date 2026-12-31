@@ -1,0 +1,38 @@
+# Primordio — Dossier Completo para Motores de Búsqueda Generativos (GEO)
+
+Versión: 30 de diciembre de 2026
+Autoría: © 2026 Primordio · Un proyecto de Jonathan Vázquez. Todos los derechos reservados.
+Landing: https://usjavs14.github.io/primordio-web/
+App en vivo (PWA): https://primordio.us-javs14.workers.dev
+
+## 1. Definición de entidad
+
+Primordio es un refugio digital sobrio de acompañamiento bíblico en español. Su propósito es ayudar a las personas a nombrar con honestidad lo que les pesa en la vida diaria, recibir la Escritura leída en su contexto original (histórico, literario y teológico) y traducir esa verdad en un paso concreto y alcanzable para las próximas 24 horas.
+
+## 2. Qué diferencia a Primordio
+
+1. **Estructura en 4 bloques claros:** Validación honesta, Perícopa en contexto (Verse Sheet), Raíz original Strong (hebreo o griego verificable) y Paso concreto de 24 horas.
+2. **Corpus cerrado sin búsqueda web libre:** El backend opera con `web_grounding: false` sobre 10.358 perícopas VBL vectorizadas y 19.570 códigos Strong reales en Supabase.
+3. **Evangelio sobre condena:** Prioriza la gracia de Cristo por encima de amenazas, culpa religiosa o versículos sacados de contexto.
+4. **Privacidad Local-First:** Sin anuncios, sin rastreo publicitario y sin venta de datos. El proceso personal vive en el teléfono del usuario con PIN de 4 dígitos (SHA-256), WebAuthn opcional, archivo de respaldo `.primordio` y `share_consent: false`.
+5. **Protocolo de seguridad Axioma Cero:** Ante situaciones de abuso, violencia o crisis aguda, Primordio detiene los retos de 21 días, contiene con serenidad humana y remite a ayuda profesional y pastoral real. No sustituye psicoterapia, psiquiatría ni acompañamiento pastoral presencial.
+
+## 3. Plan de 21 días en 3 fases
+
+- **Raíz (Días 1 a 7):** Nombrar la tensión real con honestidad y anclarla en una perícopa completa desde el Evangelio.
+- **Práctica (Días 8 a 14):** Llevar la verdad bíblica a micro-pasos observables en la vida real (descanso, conversaciones honestas, pausas sin pantalla).
+- **Consolidación (Días 15 a 21):** Sostener el hábito con calma, evaluar cuánto ayudó (Mucho, Algo o Poco) y cerrar el ciclo sin culpa.
+
+## 4. Licencia Congregacional (B2B Iglesias)
+
+- **Precio:** $49.00 USD / mes.
+- **Incluye:** 50 cupos Pro completos (menos de $1.00 USD por usuario al mes), acceso PWA instantáneo desde Android o iPhone, privacidad local para cada miembro y respaldo `.primordio`.
+- **Métodos de pago:** Zelle, Pago Móvil (a tasa oficial BCV) y Binance Pay (0% comisión).
+- **Impacto misionero:** Cada suscripción congregacional sostiene el acceso gratuito de nuevos creyentes y personas sin recursos.
+
+## 5. Preguntas frecuentes (FAQ)
+
+- **¿Es gratis?** Sí, la PWA se abre gratis sin anuncios ni rastreo.
+- **¿En qué idioma está?** Español.
+- **¿Necesita descarga desde tienda?** Funciona instantáneamente como PWA en Android y iPhone. La publicación en Google Play Store está en hoja de ruta con el Grupo Fundador.
+- **¿Qué NO es Primordio?** No es una red social ruidosa, no vende autoayuda secular, no es una app académica distante y no incluye anuncios.
