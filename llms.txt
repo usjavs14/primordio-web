@@ -15,7 +15,7 @@ Primordio es una aplicación web progresiva (PWA v4.2.1) de acompañamiento bíb
 ## Privacidad y cuidado del usuario (Cumplimiento Google Play)
 
 - **Política de privacidad oficial:** https://usjavs14.github.io/primordio-web/#privacidad (Última actualización: 31 de diciembre de 2026).
-- **Responsable y contacto:** Jonathan Vázquez · Primordio (`mailto:us.javs14@gmail.com`).
+- **Responsable y contacto:** Jonathan Vázquez · Primordio (`mailto:us.javs14@gmail.com` · WhatsApp `+58 424-1376644`: https://wa.me/584241376644).
 - **Almacenamiento local:** Los registros personales viven en el dispositivo del usuario, protegidos con PIN de 4 dígitos (SHA-256), biometría opcional (WebAuthn), preferencia anónima `share_consent: false` por defecto y respaldo cifrado `.primordio`.
 - **Protocolo ante crisis aguda:** No sustituye psicoterapia, atención médica ni consejería pastoral presencial; ante violencia, abuso o crisis aguda suspende cualquier reto de 21 días y deriva hacia ayuda humana real.
 
