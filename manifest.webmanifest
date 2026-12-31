@@ -1,0 +1,18 @@
+{
+  "name": "Primordio — Refugio Bíblico",
+  "short_name": "Primordio",
+  "description": "Un refugio para lo que no puedes cargar solo. Verdad bíblica en contexto original y un paso concreto de 24 horas.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#132018",
+  "theme_color": "#132018",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "assets/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
