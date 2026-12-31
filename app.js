@@ -8,7 +8,7 @@ const PRIMORDIO_CONFIG = {
   contactEmail: "us.javs14@gmail.com",
   // Si se asigna número público en formato internacional sin '+' (ej. "584120000000"),
   // o en <body data-wa-phone="...">, los enlaces pastorales usan WhatsApp directo.
-  whatsappPhone: ""
+  whatsappPhone: "584241376644"
 };
 
 /* ---------- Escenarios reales v4.2.1 con Verse Sheet y raíces Strong ---------- */
