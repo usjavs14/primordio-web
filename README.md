@@ -20,4 +20,4 @@ Landing page oficial de [Primordio](https://primordio.us-javs14.workers.dev?utm_
 2. Actualiza la URL canónica y `og:url` en `index.html`, `sitemap.xml`, `llms.txt` y `llms-full.txt`.
 3. En Settings → Pages de GitHub, confirma el dominio y activa **Enforce HTTPS**.
 
-© 2026 Primordio · Un proyecto de Jonathan Vázquez. Todos los derechos reservados.
+© 2027 Primordio · Un proyecto de Jonathan Vázquez. Todos los derechos reservados.

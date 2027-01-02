@@ -1,7 +1,7 @@
 # Primordio: Información Completa del Producto
 
 Última actualización: 31 de diciembre de 2026
-Autoría: © 2026 Primordio · Un proyecto de Jonathan Vázquez. Todos los derechos reservados.
+Autoría: © 2027 Primordio · Un proyecto de Jonathan Vázquez. Todos los derechos reservados.
 Landing oficial: https://usjavs14.github.io/primordio-web/
 Política de privacidad: https://usjavs14.github.io/primordio-web/#privacidad
 App en vivo: https://primordio.us-javs14.workers.dev?utm_source=landing&utm_medium=cta

@@ -182,10 +182,63 @@ function initNavigation() {
   const floatCta = document.getElementById("mobileFloatCta");
   const burger = document.getElementById("burgerBtn");
   const sheet = document.getElementById("mobileSheet");
+  const hero = document.getElementById("inicio");
   const closing = document.getElementById("cierre");
+  const privacy = document.getElementById("privacidad");
+  const denseSections = Array.from(
+    document.querySelectorAll("#contraste, #metodo, #camino, #filosofia, #iglesias, #preguntas, #privacidad")
+  );
+  const trackedBottomObstacles = Array.from(
+    document.querySelectorAll("main h2, main h3, .p-dot, .finish-btn, .postcard-actions, .s-pill, .t-tab, .tier-card .btn, .faq-trigger")
+  );
+
+  let lastScrollY = window.scrollY;
+  let scrollingUp = false;
+  let readingInteractionHold = false;
+
+  const updateFloatCta = () => {
+    if (!floatCta) return;
+    const vh = window.innerHeight;
+    const heroVisible = hero ? hero.getBoundingClientRect().bottom > 96 : window.scrollY < 560;
+    const nearClosing = closing ? closing.getBoundingClientRect().top <= vh * 0.92 : false;
+    const menuOpen = burger ? burger.getAttribute("aria-expanded") === "true" : false;
+    const inDenseReading = denseSections.some((sec) => {
+      const rect = sec.getBoundingClientRect();
+      return rect.top < vh * 0.72 && rect.bottom > vh * 0.28;
+    });
+    const inPrivacyZone = privacy
+      ? (() => {
+          const rect = privacy.getBoundingClientRect();
+          return rect.top < vh * 0.85 && rect.bottom > 110;
+        })()
+      : false;
+    const overlapsBottom = trackedBottomObstacles.some((el) => {
+      if (el.offsetParent === null) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.top < vh - 8 && rect.bottom > vh - 76;
+    });
+
+    const show =
+      !heroVisible &&
+      !nearClosing &&
+      !menuOpen &&
+      !inPrivacyZone &&
+      !readingInteractionHold &&
+      !(scrollingUp && inDenseReading) &&
+      !overlapsBottom;
+
+    floatCta.classList.toggle("is-shown", show);
+    floatCta.setAttribute("aria-hidden", String(!show));
+  };
 
   const onScroll = () => {
     const y = window.scrollY;
+    const delta = y - lastScrollY;
+    if (delta < -4) scrollingUp = true;
+    if (delta > 6) scrollingUp = false;
+    if (delta > 16) readingInteractionHold = false;
+    lastScrollY = y;
+
     if (topbar) topbar.classList.toggle("is-scrolled", y > 24);
 
     const total = document.documentElement.scrollHeight - window.innerHeight;
@@ -193,27 +246,32 @@ function initNavigation() {
       line.style.width = `${Math.min(100, (y / total) * 100)}%`;
     }
 
-    if (floatCta) {
-      const closingTop = closing ? closing.getBoundingClientRect().top : 9999;
-      const show = y > 560 && closingTop > window.innerHeight * 0.75;
-      floatCta.classList.toggle("is-shown", show);
-      floatCta.setAttribute("aria-hidden", String(!show));
-    }
+    updateFloatCta();
   };
 
+  document.querySelectorAll('.t-tab, .c-step, .s-pill, .faq-trigger, a[href^="#"]').forEach((el) => {
+    el.addEventListener("click", () => {
+      readingInteractionHold = true;
+      updateFloatCta();
+    });
+  });
+
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateFloatCta, { passive: true });
   onScroll();
 
   if (burger && sheet) {
     const closeMenu = () => {
       burger.setAttribute("aria-expanded", "false");
       sheet.hidden = true;
+      updateFloatCta();
     };
 
     burger.addEventListener("click", () => {
       const open = burger.getAttribute("aria-expanded") === "true";
       burger.setAttribute("aria-expanded", String(!open));
       sheet.hidden = open;
+      updateFloatCta();
     });
 
     sheet.querySelectorAll("a").forEach((a) => {
@@ -488,16 +546,45 @@ function initPhoneExperience() {
 /* ---------- 5. Contraste Interactivo ---------- */
 function initContrastSwitch() {
   const grid = document.getElementById("transformGrid");
-  const tabs = document.querySelectorAll(".t-tab");
-  tabs.forEach((tab) => {
+  const tabs = Array.from(document.querySelectorAll(".t-tab"));
+  if (!tabs.length) return;
+
+  const activateTab = (targetTab, userInitiated) => {
+    tabs.forEach((t) => {
+      const active = t === targetTab;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+    if (grid && targetTab.dataset.view) {
+      grid.dataset.active = targetTab.dataset.view;
+      if (userInitiated && window.innerWidth <= 860 && grid.getBoundingClientRect().top < 84) {
+        const showcase = grid.closest(".transform-showcase") || grid;
+        const targetY = Math.max(0, showcase.getBoundingClientRect().top + window.scrollY - 88);
+        window.scrollTo({
+          top: targetY,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+      }
+    }
+  };
+
+  const initialActive = tabs.find((t) => t.classList.contains("is-active")) || tabs[0];
+  activateTab(initialActive, false);
+
+  tabs.forEach((tab, idx) => {
     tab.addEventListener("click", () => {
-      tabs.forEach((t) => {
-        t.classList.remove("is-active");
-        t.setAttribute("aria-selected", "false");
-      });
-      tab.classList.add("is-active");
-      tab.setAttribute("aria-selected", "true");
-      if (grid) grid.dataset.active = tab.dataset.view;
+      activateTab(tab, true);
+    });
+    tab.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const nextIdx =
+        e.key === "ArrowRight"
+          ? (idx + 1) % tabs.length
+          : (idx - 1 + tabs.length) % tabs.length;
+      tabs[nextIdx].focus();
+      activateTab(tabs[nextIdx], true);
     });
   });
 }
@@ -861,15 +948,41 @@ function initAccessibleFaq() {
 /* ---------- 11. Scroll Reveal ---------- */
 function initScrollReveal() {
   const items = document.querySelectorAll(".reveal");
-  if (window.location.hash) {
+
+  const revealContainer = (container) => {
+    if (!container) return;
+    if (container.classList?.contains("reveal")) {
+      container.classList.add("is-visible");
+    }
+    container.querySelectorAll?.(".reveal").forEach((el) => el.classList.add("is-visible"));
+  };
+
+  const revealForHash = (hashStr = window.location.hash) => {
+    if (!hashStr || hashStr.length <= 1) return;
     try {
-      const target = document.querySelector(window.location.hash);
-      target?.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
-      if (target?.classList.contains("reveal")) target.classList.add("is-visible");
+      const rawId = decodeURIComponent(hashStr.slice(1));
+      const target = document.getElementById(rawId) || document.querySelector(hashStr);
+      if (!target) return;
+      const sec = target.closest("section") || (target.tagName === "SECTION" ? target : null);
+      [target, sec, sec?.previousElementSibling, sec?.nextElementSibling]
+        .filter(Boolean)
+        .forEach(revealContainer);
     } catch {
       /* Hash inválido ignorado */
     }
-  }
+  };
+
+  revealForHash();
+  window.addEventListener("hashchange", () => revealForHash());
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", () => {
+      const href = anchor.getAttribute("href");
+      revealForHash(href);
+      requestAnimationFrame(() => setTimeout(() => revealForHash(href), 40));
+    });
+  });
+
   if (!("IntersectionObserver" in window)) {
     items.forEach((el) => el.classList.add("is-visible"));
     return;
