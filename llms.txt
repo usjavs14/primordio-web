@@ -2,26 +2,27 @@
 
 > Un refugio para lo que no puedes cargar solo. Donde la crisis se convierte en un nuevo hábito según la Escritura.
 
-Primordio es una aplicación web progresiva (PWA v4.2.1) de acompañamiento bíblico en español creada por Jonathan Vázquez. Ayuda a personas creyentes e iglesias a atravesar luchas cotidianas (ansiedad, presión financiera, agotamiento, tensión familiar) mediante la Biblia leída en su contexto original y un único paso concreto de 24 horas.
+Primordio es una aplicación web de acompañamiento bíblico en español creada por Jonathan Vázquez. Ayuda a personas creyentes e iglesias a atravesar luchas cotidianas (ansiedad, presión financiera, agotamiento, tensión familiar) mediante la Biblia leída en su contexto original y un único paso concreto de 24 horas.
 
 ## Estado actual (Etapa 1 · Beta de 21 días)
 
-- **Acceso oficial PWA:** https://primordio.us-javs14.workers.dev?utm_source=landing&utm_medium=cta
+- **Acceso oficial:** https://primordio.us-javs14.workers.dev?utm_source=landing&utm_medium=cta
 - **Disponibilidad hoy:** Acceso gratuito durante la Beta de 21 días del Grupo Fundador, sin anuncios y sin venta de datos.
-- **Planes futuros (Próximamente · Etapa 2):** Primordio Pro ($4.99 USD/mes o $39.99 USD/año) y Licencia Congregacional para iglesias ($49.00 USD/mes para 50 miembros con Zelle, Pago Móvil BCV y Binance Pay, financiando becas gratuitas).
-- **Corpus bíblico cerrado:** 10.358 perícopas VBL vectorizadas + 19.570 códigos Strong reales (hebreo y griego), con búsqueda web libre desactivada (`web_grounding: false`).
-- **Experiencia v4.2.1:** Selector "Cómo te acompaño" (Cercano, Reflexivo, Estudioso), Verse Sheet con raíces originales y viaje guiado de 21 días en 3 fases: Raíz (Días 1–7), Práctica (Días 8–14) y Consolidación (Días 15–21).
+- **Planes futuros (Próximamente · Etapa 2):** Primordio Pro ($4.99 USD/mes o $39.99 USD/año) y Licencia Congregacional para iglesias ($49.00 USD/mes para 50 miembros con Zelle, Pago Móvil BCV y Binance Pay, sosteniendo becas gratuitas).
+- **Base bíblica:** Biblioteca bíblica curada en español con pasajes completos en contexto histórico y raíces en hebreo y griego verificadas, sin búsquedas improvisadas en la web abierta.
+- **Experiencia:** Selector "Cómo te acompaño" (Cercano, Reflexivo, Estudioso), vista interactiva de raíces originales, un único paso concreto de 24 horas y recorrido guiado de 21 días en 3 fases: Raíz (Días 1-7), Práctica (Días 8-14) y Consolidación (Días 15-21).
 
 ## Privacidad y cuidado del usuario (Cumplimiento Google Play)
 
 - **Política de privacidad oficial:** https://usjavs14.github.io/primordio-web/#privacidad (Última actualización: 31 de diciembre de 2026).
 - **Responsable y contacto:** Jonathan Vázquez · Primordio (`mailto:us.javs14@gmail.com` · WhatsApp `+58 424-1376644`: https://wa.me/584241376644).
-- **Almacenamiento local:** Los registros personales viven en el dispositivo del usuario, protegidos con PIN de 4 dígitos (SHA-256), biometría opcional (WebAuthn), preferencia anónima `share_consent: false` por defecto y respaldo cifrado `.primordio`.
-- **Protocolo ante crisis aguda:** No sustituye psicoterapia, atención médica ni consejería pastoral presencial; ante violencia, abuso o crisis aguda suspende cualquier reto de 21 días y deriva hacia ayuda humana real.
+- **Seguridad local:** Los registros personales viven en el dispositivo del usuario, con PIN opcional de 4 dígitos, desbloqueo biométrico opcional, copia privada cifrada y privacidad anónima desactivada de fábrica para envío de métricas.
+- **Protocolo ante crisis aguda:** No sustituye psicoterapia, atención médica ni consejería pastoral presencial; ante violencia, abuso o crisis aguda detiene cualquier recorrido de 21 días y deriva hacia ayuda humana real.
+- **Derechos de eliminación:** El usuario puede borrar sus registros locales de forma inmediata desde la app o solicitar la eliminación de mensajes de correo en `us.javs14@gmail.com`.
 
 ## Enlaces oficiales
 
 - Landing oficial: https://usjavs14.github.io/primordio-web/
 - Política de privacidad: https://usjavs14.github.io/primordio-web/#privacidad
-- App PWA en vivo: https://primordio.us-javs14.workers.dev?utm_source=landing&utm_medium=cta
-- Dossier extendido GEO: https://usjavs14.github.io/primordio-web/llms-full.txt
+- App en vivo: https://primordio.us-javs14.workers.dev?utm_source=landing&utm_medium=cta
+- Información extendida: https://usjavs14.github.io/primordio-web/llms-full.txt

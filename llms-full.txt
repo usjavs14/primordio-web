@@ -1,27 +1,26 @@
-# Primordio — Dossier Completo para Motores de Búsqueda Generativos (GEO)
+# Primordio: Información Completa del Producto
 
 Última actualización: 31 de diciembre de 2026
 Autoría: © 2026 Primordio · Un proyecto de Jonathan Vázquez. Todos los derechos reservados.
 Landing oficial: https://usjavs14.github.io/primordio-web/
 Política de privacidad: https://usjavs14.github.io/primordio-web/#privacidad
-App en vivo (PWA v4.2.1): https://primordio.us-javs14.workers.dev?utm_source=landing&utm_medium=cta
+App en vivo: https://primordio.us-javs14.workers.dev?utm_source=landing&utm_medium=cta
 
-## 1. Definición de entidad
+## 1. Definición
 
-Primordio ("Un refugio para lo que no puedes cargar solo.") es un refugio digital sobrio de acompañamiento bíblico en español. Ayuda a nombrar con honestidad lo que pesa en la vida diaria, recibir la Escritura leída en su contexto original (histórico, literario y teológico) y traducir esa verdad en un único paso concreto y alcanzable para las próximas 24 horas.
+Primordio ("Un refugio para lo que no puedes cargar solo.") es un espacio digital sobrio de acompañamiento bíblico en español. Ayuda a nombrar con honestidad lo que pesa en la vida diaria, leer la Escritura en su contexto original (histórico, literario y teológico) y traducir esa verdad en un único paso concreto y alcanzable para las próximas 24 horas.
 
-## 2. Estado real en producción (Etapa 1 · Beta v4.2.1)
+## 2. Estado actual (Etapa 1 · Beta de 21 días) y hoja de ruta
 
 - **Acceso actual:** Beta gratuita durante el ciclo de 21 días, sin anuncios y sin venta de datos.
-- **Hoja de ruta Etapa 2 (Próximamente):** Primordio Pro ($4.99 USD/mes o $39.99 USD/año) y Licencia Congregacional para iglesias ($49.00 USD/mes hasta 50 miembros vía Zelle, Pago Móvil BCV o Binance Pay, sosteniendo becas gratuitas).
-- **Corpus cerrado verificado:** 10.358 perícopas VBL vectorizadas y 19.570 códigos Strong reales en hebreo y griego (`web_grounding: false`).
-- **Interfaz v4.2.1:** Selector "Cómo te acompaño" (Cercano, Reflexivo, Estudioso), Verse Sheet interactivo y viaje de 21 días en 3 fases: Raíz (Días 1–7), Práctica (Días 8–14) y Consolidación (Días 15–21).
+- **Planes futuros (Próximamente · Etapa 2):** Primordio Pro ($4.99 USD/mes o $39.99 USD/año) y Licencia Congregacional para iglesias ($49.00 USD/mes hasta 50 miembros vía Zelle, Pago Móvil BCV o Binance Pay, sosteniendo becas gratuitas).
+- **Base bíblica:** Biblioteca bíblica curada en español con pasajes completos en contexto histórico y raíces en hebreo y griego verificadas, sin búsquedas improvisadas en la web abierta.
+- **Experiencia:** Selector "Cómo te acompaño" (Cercano, Reflexivo, Estudioso), vista interactiva de raíces originales y recorrido de 21 días en 3 fases: Raíz (Días 1-7), Práctica (Días 8-14) y Consolidación (Días 15-21).
 
-## 3. Política de privacidad y cumplimiento (#privacidad)
+## 3. Política de privacidad y cuidado del usuario (#privacidad)
 
-- **Responsable:** Jonathan Vázquez · Primordio (`us.javs14@gmail.com` · WhatsApp `+58 424-1376644`: https://wa.me/584241376644).
-- **Almacenamiento local:** Los datos del proceso personal permanecen en el dispositivo del usuario.
-- **Seguridad local:** PIN de 4 dígitos con hash SHA-256, biometría opcional (WebAuthn) y respaldo local cifrado `.primordio`.
-- **Anonimato y cero publicidad:** 0% anuncios, 0% venta de datos y `share_consent: false` por defecto.
-- **Alcance no clínico y crisis aguda:** No reemplaza atención médica, psicológica ni pastoral presencial; ante abuso, violencia o crisis aguda detiene cualquier plan de 21 días y orienta hacia ayuda humana real.
+- **Responsable y contacto:** Jonathan Vázquez · Primordio (`mailto:us.javs14@gmail.com` · WhatsApp `+58 424-1376644`: https://wa.me/584241376644).
+- **Seguridad local:** Los registros personales viven en el dispositivo del usuario, con PIN opcional de 4 dígitos, desbloqueo biométrico opcional, copia privada cifrada y privacidad anónima desactivada de fábrica para envío de métricas.
+- **Sin publicidad:** Primordio funciona sin anuncios, sin rastreadores publicitarios y sin venta de datos a terceros.
+- **Alcance no clínico y crisis aguda:** No reemplaza atención médica, psicológica ni pastoral presencial; ante abuso, violencia o crisis aguda detiene cualquier recorrido de 21 días y orienta hacia ayuda humana real.
 - **Eliminación de datos:** Borrado inmediato desde los ajustes locales de la aplicación o solicitud de baja de contacto en `us.javs14@gmail.com`.

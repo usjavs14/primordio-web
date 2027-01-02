@@ -1,5 +1,5 @@
 /* =====================================================================
-   PRIMORDIO — Coreografía Interactiva Master 2027 (v4.2.1 Showcase)
+   PRIMORDIO · Coreografía Interactiva 2027
    Sin frameworks · WCAG AA · Respeta prefers-reduced-motion
    ===================================================================== */
 
@@ -11,7 +11,7 @@ const PRIMORDIO_CONFIG = {
   whatsappPhone: "584241376644"
 };
 
-/* ---------- Escenarios reales v4.2.1 con Verse Sheet y raíces Strong ---------- */
+/* ---------- Escenarios reales con raíces originales ---------- */
 const TOPICS = {
   finanzas: {
     confession: "“No logro conciliar el sueño pensando que no alcanzará el dinero este mes.”",
@@ -51,7 +51,7 @@ const TOPICS = {
       },
       reflexivo: {
         ref: "Marcos 6:31",
-        body: "En medio de una multitud urgente, Jesús apartó a sus discípulos a un lugar tranquilo para descansar un poco. Detenerse a tiempo también es obediencia.",
+        body: "Rodeado por una multitud urgente, Jesús apartó a sus discípulos a un lugar tranquilo para descansar un poco. Detenerse a tiempo también es obediencia.",
         step: "Suelta hoy una obligación autoimpuesta que nadie te pidió y recupera una hora de reposo."
       },
       estudioso: {
@@ -75,7 +75,7 @@ const TOPICS = {
       },
       reflexivo: {
         ref: "Santiago 1:19",
-        body: "La prisa por justificarnos apaga la ternura. Cuando eliges ser pronto para oír y tardo para responder, la gracia desarma la tensión en minutos.",
+        body: "La prisa por justificarnos apaga la ternura. Cuando eliges ser pronto para oír y tardo para responder, la gracia baja la tensión y abre espacio para escucharse.",
         step: "En tu próxima conversación en casa, escucha hasta el final sin interrumpir."
       },
       estudioso: {
@@ -100,14 +100,14 @@ const MOMENTS = [
     title: "La Palabra leída en su marco original",
     scripture: "“Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar. Llevad mi yugo sobre vosotros...” · Mateo 11:28-30",
     note: "En lugar de recortar medio versículo fuera de lugar, lees el pasaje completo entendiendo a quién hablaba Jesús y por qué su yugo trae descanso y no peso religioso.",
-    chips: ["10.358 pasajes completos", "Gracia sobre condena"]
+    chips: ["Pasajes completos", "Gracia sobre condena"]
   },
   {
     tag: "Tiempo 03 · Idiomas originales",
     title: "Raíces hebreas y griegas al alcance de un toque",
     scripture: "anapauō (G373 · griego): dar alivio, permitir que alguien recupere el aliento tras un camino largo.",
-    note: "Con un toque abres el significado real del término original en español claro, verificado sobre léxicos bíblicos cerrados.",
-    chips: ["19.570 raíces verificadas", "Cero improvisación"]
+    note: "Con un toque abres el significado real del término original en español claro, verificado sobre diccionarios bíblicos en hebreo y griego.",
+    chips: ["Raíces verificadas", "Cero improvisación"]
   },
   {
     tag: "Tiempo 04 · Obediencia posible",
@@ -165,7 +165,6 @@ const POSTCARDS = [
 document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   initHeroMediaAndParticles();
-  initHeroCounters();
   initPhoneExperience();
   initContrastSwitch();
   initChoreoMoments();
@@ -354,27 +353,7 @@ function initHeroMediaAndParticles() {
   }
 }
 
-/* ---------- 3. Contadores suaves en el Hero ---------- */
-function initHeroCounters() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const els = document.querySelectorAll("[data-count]");
-
-  els.forEach((el) => {
-    const target = Number(el.dataset.count);
-    const start = performance.now();
-    const dur = 1150;
-    const step = (now) => {
-      const p = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const val = Math.round(target * eased);
-      el.textContent = val.toLocaleString("es-ES");
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  });
-}
-
-/* ---------- 4. Teléfono Interactivo v4.2.1 + Verse Sheet ---------- */
+/* ---------- 3. Mockup Interactivo y Raíz Original ---------- */
 function initPhoneExperience() {
   let currentTopic = "finanzas";
   let currentMode = "cercano";
@@ -431,7 +410,7 @@ function initPhoneExperience() {
             id="openRootBtn"
             aria-expanded="false"
             aria-controls="pVerseSheet"
-            title="Abrir raíz original en el Verse Sheet"
+            title="Ver significado en el idioma original"
           >
             <span>${t.rootCode}</span>
             <span aria-hidden="true">↗</span>

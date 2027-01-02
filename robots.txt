@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Motores de búsqueda y agentes de IA (GEO)
+# Motores de búsqueda y asistentes de lectura web
 User-agent: Googlebot
 Allow: /
 

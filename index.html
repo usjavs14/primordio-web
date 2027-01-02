@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Primordio: Un refugio para lo que no puedes cargar solo</title>
   <meta name="description" content="Un refugio para lo que no puedes cargar solo. Pasajes bíblicos completos en su contexto original, raíces hebreas y griegas verificadas y un paso concreto de 24 horas. Sin anuncios y privado en tu teléfono.">
-  <meta name="keywords" content="Primordio, app cristiana en español, Biblia en contexto, estudio bíblico hebreo y griego, códigos Strong español, paz y ansiedad cristiana, hábito bíblico 21 días, app bíblica sin anuncios">
+  <meta name="keywords" content="Primordio, app cristiana en español, Biblia en contexto, estudio bíblico hebreo y griego, raíces hebreas y griegas, estudio bíblico en contexto, paz y ansiedad cristiana, hábito bíblico 21 días, app bíblica sin anuncios">
   <meta name="author" content="Jonathan Vázquez · Primordio">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#132018">
@@ -29,7 +29,7 @@
   <meta property="og:image" content="https://usjavs14.github.io/primordio-web/assets/og-primordio.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Símbolo oficial de Primordio: cruz de nogal y corona de espinas formando la letra P sobre fondo Esmeralda Profundo">
+  <meta property="og:image:alt" content="Símbolo oficial de Primordio: cruz de nogal y corona de espinas formando la letra P sobre fondo verde esmeralda oscuro">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
@@ -44,7 +44,7 @@
 
   <link rel="stylesheet" href="styles.css">
 
-  <!-- SEO + GEO Structured Data (@graph) alineado con Beta de 21 días (Etapa 1) -->
+  <!-- Datos estructurados Schema.org (@graph) alineados con Beta de 21 días (Etapa 1) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,13 +73,12 @@
         "@type": "SoftwareApplication",
         "@id": "https://usjavs14.github.io/primordio-web/#app",
         "name": "Primordio",
-        "softwareVersion": "4.2.1",
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "Web, Android, iOS",
         "inLanguage": "es",
         "url": "https://primordio.us-javs14.workers.dev?utm_source=landing&utm_medium=cta",
         "image": "https://usjavs14.github.io/primordio-web/assets/og-primordio.jpg",
-        "description": "Acompañamiento bíblico diario en español con 10.358 pasajes en contexto original, 19.570 raíces hebreas y griegas verificadas, recorrido de 21 días y almacenamiento privado en tu propio dispositivo.",
+        "description": "Acompañamiento bíblico diario en español con pasajes bíblicos completos en su contexto original, raíces en hebreo y griego verificadas, recorrido de 21 días y almacenamiento privado en tu propio dispositivo.",
         "offers": {
           "@type": "Offer",
           "name": "Beta de 21 días · Etapa 1 (Acceso gratuito)",
@@ -117,7 +116,7 @@
           {
             "@type": "Question",
             "name": "¿Quién puede ver lo que comparto dentro de Primordio?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Nadie. Tu recorrido personal permanece guardado en tu propio teléfono, con PIN opcional de 4 dígitos (SHA-256), biometría opcional, respaldo local .primordio y cero rastreo publicitario." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Nadie. Tu recorrido personal permanece guardado en tu propio teléfono, con PIN opcional de 4 dígitos, desbloqueo con huella o rostro si lo activas, copia local privada y cero rastreo publicitario." }
           },
           {
             "@type": "Question",
@@ -188,6 +187,7 @@
           fetchpriority="high"
           decoding="sync"
         >
+        <!-- Slot opcional de video ambiental en bucle (8-15 s, sin audio). Para activarlo, coloca aquí la ruta relativa, ej. data-video-src="assets/hero-loop.mp4" o .webm. Mientras permanezca vacío, el fondo usa assets/hero-sanctuary.webp con luz ambiental suave sin peticiones extra. -->
         <video
           class="hero-video"
           id="heroVideo"
@@ -215,7 +215,7 @@
           </h1>
 
           <p class="hero-sub hero-stagger" style="--stagger: 180ms">
-            Donde la crisis se convierte en un nuevo hábito según la Escritura. Sin ruido, sin sermones que aplasten y sin frases sacadas de contexto: la Palabra en su sentido original y un paso posible para las próximas 24 horas.
+            La Escritura en su contexto original para los días que pesan. Sin sermones que aplasten, sin ruido y con un solo paso posible para las próximas 24 horas.
           </p>
 
           <div class="cta-row hero-stagger" style="--stagger: 260ms">
@@ -228,13 +228,13 @@
             </a>
           </div>
 
-          <div class="metrics-strip hero-stagger" style="--stagger: 340ms" aria-label="Rigor bíblico verificado">
+          <div class="metrics-strip hero-stagger" style="--stagger: 340ms" aria-label="Garantías de Primordio">
             <div class="metric-cell">
-              <strong data-count="10358">10.358</strong>
-              <span>pasajes en contexto</span>
+              <strong>Completa</strong>
+              <span>la Escritura en contexto</span>
             </div>
             <div class="metric-cell">
-              <strong data-count="19570">19.570</strong>
+              <strong>Original</strong>
               <span>raíces hebreas y griegas</span>
             </div>
             <div class="metric-cell">
@@ -244,7 +244,7 @@
           </div>
         </div>
 
-        <!-- Mockup real v4.2.1 con selector "Cómo te acompaño" y Verse Sheet -->
+        <!-- Mockup interactivo con selector "Cómo te acompaño" y vista de raíces originales -->
         <div class="hero-stage hero-stagger" id="telefono-vivo" style="--stagger: 210ms">
           <div class="phone-chassis" id="phoneChassis">
             <div class="phone-rim-light" aria-hidden="true"></div>
@@ -279,10 +279,10 @@
                 <button class="p-mode" data-idx="2" data-mode="estudioso" type="button">Estudioso</button>
               </div>
 
-              <!-- Tarjeta de lectura + raíz Strong interactiva -->
+              <!-- Bloque de lectura y raíz original interactiva -->
               <div class="p-reading-card" id="pReadingCard" aria-live="polite"></div>
 
-              <!-- Verse Sheet deslizable v4.2.1 -->
+              <!-- Mockup interactivo: hoja deslizable de raíz original -->
               <div class="p-verse-sheet" id="pVerseSheet" role="dialog" aria-modal="false" aria-labelledby="sheetTitle" aria-hidden="true">
                 <div class="sheet-handle" aria-hidden="true"></div>
                 <div class="sheet-top">
@@ -299,7 +299,7 @@
               </a>
             </div>
           </div>
-          <p class="stage-caption">Elige cómo ser acompañado o toca el código Strong para abrir el Verse Sheet.</p>
+          <p class="stage-caption">Elige cómo prefieres que te acompañe o toca la palabra resaltada para ver su sentido original.</p>
         </div>
       </div>
     </section>
@@ -353,7 +353,7 @@
       <div class="container">
         <div class="section-intro intro-light reveal">
           <p class="overline">Cómo te acompaña</p>
-          <h2>De la confusión a la obediencia serena en cuatro tiempos.</h2>
+          <h2>De la cabeza llena a un paso claro en cuatro tiempos.</h2>
         </div>
 
         <div class="choreo-layout">
@@ -451,7 +451,7 @@
             <div class="stage-box" id="stageBox" aria-live="polite"></div>
 
             <div class="human-care-note">
-              <strong>Cuidado humano ante todo:</strong> Si alguien atraviesa violencia, abuso o una crisis profunda, Primordio nunca lo convierte en un plan de 21 días. Se detiene con respeto y orienta hacia ayuda profesional y pastoral real.
+              <strong>Cuidado humano ante todo:</strong> Si hoy estás atravesando violencia, abuso o una crisis que te desborda, Primordio nunca te da una lista de 21 días. Se detiene con respeto y te orienta hacia ayuda profesional y pastoral cercana.
             </div>
           </div>
         </div>
@@ -465,7 +465,7 @@
           <p class="overline overline-gold-dark">Filosofía visual</p>
           <h2>Silencio para los ojos. Tierra firme para el alma.</h2>
           <p class="intro-body">
-            Cada pantalla de Primordio está concebida con luz natural, superficies de lectura reposadas en Crema Marfil y vidrio esmerilado para reducir la fatiga mental desde el primer segundo.
+            Cada pantalla de Primordio busca darle descanso a tus ojos: luz suave, espacio limpio para leer y cero estímulos que compitan por tu atención.
           </p>
         </div>
 
@@ -473,7 +473,7 @@
           <figure class="philo-card reveal">
             <img
               src="assets/filosofia-01.webp"
-              alt="Luz de amanecer atravesando cortinas de lino marfil dentro de una habitación silenciosa en tono Esmeralda Profundo"
+              alt="Luz de amanecer atravesando cortinas de lino marfil dentro de una habitación silenciosa en verde esmeralda oscuro"
               width="800"
               height="1000"
               loading="lazy"
@@ -594,10 +594,10 @@
             <div class="tier-amount">$0<small> / durante la Beta de 21 días</small></div>
             <p class="tier-note">Acceso abierto sin costo para acompañar tus situaciones cotidianas con privacidad total.</p>
             <ul class="tier-features">
-              <li>Selector Cómo te acompaño y Verse Sheet completo</li>
-              <li>10.358 pasajes en contexto y 19.570 raíces Strong</li>
+              <li>Selector Cómo te acompaño y vista de raíces originales</li>
+              <li>Pasajes bíblicos completos en contexto y raíces originales</li>
               <li>Viaje privado de 21 días guardado en tu teléfono</li>
-              <li>PIN local de 4 dígitos, respaldo .primordio y cero anuncios</li>
+              <li>PIN local de 4 dígitos, copia privada en tu teléfono y cero anuncios</li>
             </ul>
             <a href="https://primordio.us-javs14.workers.dev?utm_source=landing&amp;utm_medium=cta" target="_blank" rel="noopener" class="btn btn-gold btn-block btn-gleam">Entrar gratis a Primordio →</a>
           </article>
@@ -611,7 +611,7 @@
             <div class="tier-amount" id="proAmount">$39.99<small> / año en Etapa 2</small></div>
             <p class="tier-note" id="proNote">Referencia futura (menos de $3.35/mes). Hoy no se cobra ninguna suscripción en la app.</p>
             <ul class="tier-features">
-              <li>Consultas y estudio léxico profundo sin límite semanal</li>
+              <li>Consultas y estudio de raíces originales sin límite semanal</li>
               <li>Respaldo anónimo opcional entre dispositivos</li>
               <li>Acceso anticipado a la pestaña Red anónima</li>
               <li>Contribuye al fondo de becas para nuevos creyentes</li>
@@ -703,7 +703,7 @@
               </button>
             </h3>
             <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
-              <p>De una biblioteca bíblica cerrada y verificada con 10.358 pasajes completos y 19.570 raíces léxicas originales. No improvisa buscando opiniones sueltas en internet ni inventa referencias.</p>
+              <p>De una biblioteca bíblica cuidada y verificada en sus idiomas originales. No improvisa buscando opiniones sueltas en internet ni inventa referencias.</p>
             </div>
           </div>
 
@@ -738,38 +738,38 @@
           </div>
 
           <p class="privacy-lead">
-            En Primordio consideramos que las luchas espirituales y personales nunca deben convertirse en mercancía publicitaria. Esta política explica de forma clara cómo se protege tu información en la aplicación web progresiva y futuras versiones móviles.
+            En Primordio consideramos que las luchas espirituales y personales nunca deben convertirse en mercancía publicitaria. Esta política explica de forma clara cómo se protege tu información en la aplicación y futuras versiones móviles.
           </p>
 
           <div class="privacy-grid">
             <article class="privacy-item">
               <h3>1. Responsable y contacto</h3>
-              <p>El responsable del proyecto y del tratamiento ético del servicio es <strong>Jonathan Vázquez · Primordio</strong>. Para cualquier consulta, ejercicio de derechos o soporte puedes comunicarte directamente en <a href="mailto:us.javs14@gmail.com">us.javs14@gmail.com</a>.</p>
+              <p>El responsable del proyecto y del tratamiento ético del servicio es <strong>Jonathan Vázquez · Primordio</strong>. Para cualquier consulta, ejercicio de derechos o soporte puedes comunicarte directamente en <a href="mailto:us.javs14@gmail.com?subject=Consulta%20de%20privacidad%20-%20Primordio">us.javs14@gmail.com</a>.</p>
             </article>
 
             <article class="privacy-item">
               <h3>2. Almacenamiento local en tu dispositivo</h3>
-              <p>Tu historial personal, reflexiones y avances del recorrido de 21 días se guardan localmente dentro de tu propio teléfono. No exigimos crear perfiles públicos ni almacenamos un expediente nominal de tus confesiones en servidores comerciales.</p>
+              <p>Tu historial personal, reflexiones y avances del recorrido de 21 días se guardan localmente dentro de tu propio teléfono. No exigimos crear perfiles públicos ni almacenamos un perfil público con lo que escribes.</p>
             </article>
 
             <article class="privacy-item">
-              <h3>3. PIN SHA-256, biometría y respaldo .primordio</h3>
-              <p>Puedes proteger la apertura local de la app mediante un PIN de 4 dígitos verificado con hash criptográfico SHA-256 y desbloqueo biométrico opcional del dispositivo (WebAuthn). Además, puedes exportar y restaurar tu propio archivo local cifrado con extensión <code>.primordio</code>.</p>
+              <h3>3. Protección local y copia de respaldo</h3>
+              <p>Puedes cerrar el acceso a la app con un PIN de 4 dígitos que se guarda cifrado en tu propio teléfono y, si tu equipo lo permite, activar el desbloqueo con huella o rostro. También puedes guardar y restaurar una copia privada cifrada directamente en tu dispositivo.</p>
             </article>
 
             <article class="privacy-item">
               <h3>4. Cero anuncios y uso anónimo por defecto</h3>
-              <p>Primordio opera con 0% anuncios, 0% rastreadores de redes publicitarias y 0% venta de datos a terceros. Toda preferencia de compartición estadística nace desactivada de fábrica (<code>share_consent: false</code>), asegurando anonimato estricto.</p>
+              <p>Primordio funciona sin anuncios, sin rastreadores publicitarios y sin venta de datos a terceros. Cualquier envío de estadísticas de uso nace desactivado por defecto para cuidar tu privacidad.</p>
             </article>
 
             <article class="privacy-item">
               <h3>5. Protocolo ante crisis aguda y alcance no clínico</h3>
-              <p>Primordio ofrece acompañamiento bíblico y no sustituye atención médica, psicológica, psiquiátrica ni consejería pastoral presencial. Ante situaciones de abuso, violencia o crisis aguda, detiene cualquier dinámica de 21 días y orienta de inmediato hacia líneas de emergencia y apoyo humano real.</p>
+              <p>Primordio ofrece acompañamiento bíblico y no sustituye atención médica, psicológica, psiquiátrica ni consejería pastoral presencial. Ante situaciones de abuso, violencia o crisis aguda, detiene cualquier recorrido de 21 días y orienta de inmediato hacia líneas de emergencia y apoyo humano real.</p>
             </article>
 
             <article class="privacy-item">
               <h3>6. Derechos de eliminación total</h3>
-              <p>Conservas el control completo para eliminar tus registros locales de forma inmediata e irreversible desde los ajustes de la aplicación en tu dispositivo. Si nos has contactado por correo electrónico, puedes solicitar el borrado total de tu mensaje en <a href="mailto:us.javs14@gmail.com">us.javs14@gmail.com</a>.</p>
+              <p>Conservas el control completo para eliminar tus registros locales de forma inmediata e irreversible desde los ajustes de la aplicación en tu dispositivo. Si nos has contactado por correo electrónico, puedes solicitar el borrado total de tu mensaje en <a href="mailto:us.javs14@gmail.com?subject=Consulta%20de%20privacidad%20-%20Primordio">us.javs14@gmail.com</a>.</p>
             </article>
           </div>
         </div>
@@ -832,7 +832,7 @@
         <a href="#iglesias">Iglesias</a>
         <a href="#privacidad">Política de privacidad</a>
         <a href="https://wa.me/584241376644?text=Hola%20Jonathan%2C%20vengo%20desde%20la%20web%20oficial%20de%20Primordio." target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:us.javs14@gmail.com">Contacto</a>
+        <a href="mailto:us.javs14@gmail.com?subject=Contacto%20desde%20la%20web%20-%20Primordio">Contacto</a>
       </nav>
 
       <p class="footer-copy">© 2026 Primordio · Un proyecto de Jonathan Vázquez. Todos los derechos reservados.</p>
